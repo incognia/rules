@@ -9,7 +9,7 @@ Este documento define las convenciones para analizar el estado de clústeres Kub
 ### Conexión SSH
 
 - **Usuario**: generalmente `ubuntu` (puede variar)
-- **Llaves SSH**: las de servidores, no las de repositorios: `faraday` (servidores personales) o `cad` (servidores laborales y de clientes); en algunos servidores laborales anteriores a esta separación sigue instalada `kone`
+- **Llaves SSH**: `cad` (la mayoría de los servidores laborales y los de clientes), `kone` (algunos servidores de infraestructura propia) o `faraday` (servidores personales); la que corresponde a cada servidor está en `~/.ssh/config`
 - **Comando**: `ssh -i ~/.ssh/<llave> <usuario>@<ip>`
 
 ### Estructura de manifiestos en el servidor

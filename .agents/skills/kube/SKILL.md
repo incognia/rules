@@ -47,7 +47,7 @@ description: "Analyze Kubernetes cluster state via SSH. Usage: /kube <key> <user
 
 - `/kube cad ubuntu <infra_ip> <namespace>` — corporate infrastructure server
 - `/kube cad admin <client_ip> <client>-qa` — client server
-- `/kube kone ubuntu <infra_ip> <namespace>` — older corporate server that still has the `kone` key
+- `/kube kone ubuntu <infra_ip> <namespace>` — own infrastructure server that uses the `kone` key
 
 Real hosts and namespaces are never written in this repository: keep them in your own notes or in the untracked `~/rules/.env`.
 

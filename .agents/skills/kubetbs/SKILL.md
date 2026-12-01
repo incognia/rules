@@ -36,7 +36,7 @@ description: "Troubleshoot a problematic microservice in Kubernetes by correlati
 
 - `/kubetbs cad ubuntu <client_ip> <client>-qa <service>` — troubleshoot a specific service
 - `/kubetbs cad ubuntu <client_ip> <client>-qa` — auto-detect the problematic service
-- `/kubetbs kone ubuntu <infra_ip> <namespace> <service>` — older corporate server that still has the `kone` key
+- `/kubetbs kone ubuntu <infra_ip> <namespace> <service>` — own infrastructure server that uses the `kone` key
 
 Real hosts and namespaces are never written in this repository: keep them in your own notes or in the untracked `~/rules/.env`.
 
