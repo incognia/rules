@@ -3,6 +3,17 @@
 **Nota:** Todas las fechas están en zona horaria CST de Ciudad de México (UTC-6).
 
 <!-- markdownlint-disable MD013 MD024 MD022 MD032 -->
+## [2026-11-30] - Cerrar pendientes de la especificación del *marketplace* y de los *scripts*
+
+- docs: documentar en `AGENTS.md` que las *skills* remiten a su CoT y *ruleset* pero repiten a propósito sus puertas críticas (`commit`, `changelogger`, `styling` y `mail`), que un cambio en esos flujos va en el mismo *commit* en la *skill*, el CoT y el *ruleset*, y que estas *skills* son el origen del *plugin* `git` de `marketplace/`; actualizar la fecha de «Última modificación» de `README.md`, `docs/SYNC.md` y `marketplace/README.md` y el conteo de requisitos de `marketplace-repository` en `marketplace/README.md`
+- docs: agregar al *change* `bootstrap-skill-marketplace` y a las *specs* canónicas de `marketplace/openspec/specs/` el retiro de *skills* y *plugins* con aviso previo de una versión MINOR, el servidor de forja con otro puerto o usuario SSH, la sesión con transcripción en dos rutas y `/git:pr-check` (verificación de *pull requests* también en CI desde una versión fijada del *marketplace*), con la tarea 4.12b, la licencia del origen en `tasks.md` y `pr-check` como `/git:pr-check` en `design.md`
+- chore: subir `markdownlint-cli2` de 0.23.3 a 0.24.2 en `package.json` y `package-lock.json`
+- ci: agregar a `.github/workflows/ci.yaml` el trabajo `powershell`, que analiza la sintaxis de cada *script* `.ps1` de `scripts/` para que `sync_global.ps1` no se rompa sin que nadie lo note
+- fix: ejecutar `scripts/sync_secrets.py` desde `scripts/sync_global.ps1` cuando existen `~/rules/.env` y `~/.secrets.yaml`, en paridad con `sync_global.sh`, sin imprimir valores y avisando si falta Python o si el espejo falla
+- fix: hacer que `scripts/commit_trailer.py` lea la transcripción más reciente de la sesión de Claude Code cuando el repositorio se abrió por dos rutas (un enlace simbólico y su destino) y hay una transcripción del mismo identificador en cada carpeta de proyecto, en lugar de fallar
+- fix: corregir en `rulesets/KUBE.md`, `cot/kube.md`, `/kube`, `/kubetbs` y la tabla de llaves SSH de `README.md` que `kone` no es una llave obsoleta sino la de parte de la infraestructura propia, y que la llave de cada servidor está en `~/.ssh/config`
+- refactor: pasar a inglés internacional (UK) el texto de `/mr` (`.agents/skills/mr/SKILL.md`) y `/release` (`.agents/skills/release/SKILL.md`), incluida su descripción, sin cambiar sus pasos
+
 ## [2026-11-27] - Especificar un *marketplace* genérico de *plugins* para Claude Code
 
 - docs: actualizar en `README.md` (filas de licenciamiento y de `/licensing`, `aws-naming` con «carpeta», `quick_bkp.sh` y `backup_file.sh` con «carpeta» y la orden `date` con `%-d`), `PHILOSOPHY.md`, `docs/SYNC.md`, `marketplace/README.md` y `rulesets/LINGUISTICS.md` la fecha de «Última modificación», y en `AGENTS.md` la línea de `rulesets/LICENSING.md` del árbol y las pruebas de `scripts/tests/check-pr.test.sh` y `scripts/check-marketplace.sh`

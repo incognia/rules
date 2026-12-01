@@ -163,7 +163,9 @@ Key CoT files:
 
 ## Skills
 
-Skills are lightweight, agent-discoverable instruction sets in `.agents/skills/`. Each skill references detailed CoTs and rulesets without duplicating content.
+Skills are agent-discoverable instruction sets in `.agents/skills/`. Each one points to its CoT and ruleset for the full procedure; `commit`, `changelogger`, `styling` and `mail` also restate their critical gates on purpose, so an agent that reads only the skill still stops at them. When one of those flows changes, change the skill, the CoT and the ruleset in the same commit.
+
+These skills are the origin of the `git` plugin specified in `marketplace/`: a rule changes here first and the plugin follows. Where both are installed, `/commit` and `/changelogger` apply to this repository and to personal projects, and the plugin's `/git:*` skills to repositories of the organisation that publishes that marketplace.
 
 Available skills (19):
 

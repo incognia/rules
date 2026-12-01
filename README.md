@@ -5,7 +5,7 @@ description: "Estándares, filosofía y cadenas de razonamiento (CoT) que guían
 
 # Reglas técnicas: prompts y CoT para acelerar el contexto de los LLM
 
-*Última modificación: 27 de noviembre de 2026, 16:11 (CST)*
+*Última modificación: 27 de noviembre de 2026, 16:40 (CST)*
 
 [![CI](https://github.com/incognia/rules/actions/workflows/ci.yaml/badge.svg)](https://github.com/incognia/rules/actions/workflows/ci.yaml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
@@ -197,7 +197,7 @@ La mayoría de las reglas en este repositorio tienen una **dualidad de contextos
 | **Autoría** | Rodrigo Álvarez (@incognia) | Rodrigo Álvarez (@incogniadev) |
 | **Correo** | [incognia@gmail.com](mailto:incognia@gmail.com) | [ralvarez@kabatone.com](mailto:ralvarez@kabatone.com) |
 | **Llave SSH (repositorios)** | ~/.ssh/incognia | ~/.ssh/kone |
-| **Llave SSH (servidores)** | ~/.ssh/faraday | ~/.ssh/cad |
+| **Llave SSH (servidores)** | ~/.ssh/faraday | ~/.ssh/cad (la mayoría) y ~/.ssh/kone (parte de la infraestructura propia) |
 | **Estilo de documentos** | No definido aún | [STYLING.md](./rulesets/STYLING.md) aplicable |
 | **Idioma documentación** | Español mexicano | Español mexicano |
 | **Idioma de código, comentarios y *commits*** | Inglés internacional (UK) | Inglés internacional (UK) |
