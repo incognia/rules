@@ -121,12 +121,16 @@ def claude_model(projects_dir, session_id):
     if not session_id or not re.fullmatch(ID_RE, session_id):
         raise ValueError("missing or invalid active Claude Code session ID")
     matches = list(projects_dir.glob(f"*/{session_id}.jsonl"))
-    if len(matches) != 1:
-        raise ValueError("expected exactly one transcript for the active Claude Code session")
+    if not matches:
+        raise ValueError("no transcript found for the active Claude Code session")
+    # A repository opened through two paths (a symbolic link and its target) gets one
+    # project folder per path, each with a transcript of the same session ID. The ID is
+    # unique to the session, so the most recently written one is the live transcript.
+    transcript = max(matches, key=lambda path: path.stat().st_mtime)
 
     verified = False
     latest = None
-    with matches[0].open(encoding="utf-8") as stream:
+    with transcript.open(encoding="utf-8") as stream:
         for line in stream:
             if not line.strip():
                 continue
