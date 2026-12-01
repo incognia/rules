@@ -366,6 +366,20 @@ if ($RepoRoot -ieq $rulesResolved) {
 }
 if (-not (Test-Path -LiteralPath (Join-Path $RulesDst '.env') -PathType Leaf)) {
     Write-Host "  ! No $(Join-Path $RulesDst '.env'): copy .env.example to .env and fill in the Atlassian credentials"
+} elseif (Test-Path -LiteralPath (Join-Path $HOME '.secrets.yaml') -PathType Leaf) {
+    # Keep the RULES_ENV block of ~/.secrets.yaml equal to .env; values are never printed.
+    $python = Get-Command python3, python -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($python) {
+        & $python.Source (Join-Path $RepoRoot 'scripts\sync_secrets.py') --env (Join-Path $RulesDst '.env') | Out-Null
+        if ($LASTEXITCODE -eq 0) {
+            Write-Host '  + .env mirrored in ~/.secrets.yaml (RULES_ENV block)'
+        } else {
+            Write-Host '  ! Could not mirror .env into ~/.secrets.yaml; run scripts/sync_secrets.py to see why'
+        }
+        $global:LASTEXITCODE = 0
+    } else {
+        Write-Host '  ! Python not found; .env was not mirrored into ~/.secrets.yaml'
+    }
 }
 Write-Host ''
 
