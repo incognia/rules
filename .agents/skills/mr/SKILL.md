@@ -1,70 +1,71 @@
 ---
 name: mr
-description: "Abre un merge request en GitLab desde la rama actual, con título y descripción derivados de los commits reales y el revisor tomado del contexto de empresa en ~/rules/.env según el origin del repositorio. Invocación esperada: /mr [rama-destino] [draft]."
+description: "Open a GitLab merge request from the current branch, with the title and description derived from the real commits and the reviewer taken from the company context in ~/rules/.env that matches the repository's origin. Usage: /mr [target-branch] [draft]"
 ---
 
-# Merge request en GitLab
+# GitLab merge request
 
-## Cuándo usar
+## When to use
 
-Cuando la rama de trabajo ya tiene sus *commits* (después de `/changelogger` y `/commit`) y hay que abrir el *merge request* para revisión, por ejemplo: `/mr`, `/mr main` o `/mr main draft`.
+When the working branch already has its commits (after `/changelogger` and `/commit`) and the merge request must be opened for review, for example `/mr`, `/mr main` or `/mr main draft`.
 
-## Parámetros (opcionales)
+## Arguments (optional)
 
-- **Rama destino:** por omisión, la rama por defecto de `origin` (`git symbolic-ref refs/remotes/origin/HEAD`); si no se puede resolver, `main`.
-- **`draft`:** abre el *merge request* como borrador (`--draft`).
+- **Target branch:** by default, the default branch of `origin` (`git symbolic-ref refs/remotes/origin/HEAD`); if it cannot be resolved, `main`.
+- **`draft`:** opens the merge request as a draft (`--draft`).
 
-## Contexto de empresa (`~/rules/.env`)
+## Company context (`~/rules/.env`)
 
-El revisor y la empresa **nunca** van en archivos versionados (este repositorio es público): se leen de `MR_CONTEXTS` en `~/rules/.env` (no versionado, modo 600; plantilla en `.env.example`).
+The reviewer and the company **never** go in tracked files (this repository is public): they are read from `MR_CONTEXTS` in `~/rules/.env` (untracked, mode 600; template in `.env.example`).
 
 ```text
-MR_CONTEXTS=<empresa>|<prefijo de origin>|<revisor>[+<revisor>...][,<empresa>|<prefijo>|<revisores>...]
+MR_CONTEXTS=<company>|<origin prefix>|<reviewer>[+<reviewer>...][,<company>|<prefix>|<reviewers>...]
 ```
 
-- **`<prefijo de origin>`:** `host/grupo[/subgrupo]` normalizado, sin esquema, sin `git@` y sin `.git` (por ejemplo `gitlab.com/<grupo>`).
-- **`<revisor>`:** *username* de GitLab, sin `@`; varios separados por `+`.
-- Se usa el contexto cuyo prefijo coincide con el `origin` normalizado del repositorio; si coinciden varios, el más largo.
+- **`<origin prefix>`:** normalised `host/group[/subgroup]`, with no scheme, no `git@` and no `.git` (for example `gitlab.com/<group>`).
+- **`<reviewer>`:** GitLab username, without `@`; several separated by `+`.
+- The context whose prefix matches the repository's normalised `origin` is used; if several match, the longest one.
 
-## Instrucciones
+## Instructions
 
-1. **Leer el contexto sin exponer el `.env`:** extraer solo `MR_CONTEXTS` (por ejemplo, `grep '^MR_CONTEXTS=' ~/rules/.env`), nunca imprimir el archivo completo ni otras llaves.
-2. **Detectar la plataforma y el contexto:**
-   - normalizar `git remote get-url origin` (`git@host:grupo/repo.git` y `https://host/grupo/repo.git` → `host/grupo/repo`);
-   - si el *host* no es GitLab (`github.com` u otro), detenerse: esta *skill* solo abre *merge requests* con `glab`;
-   - elegir el contexto por prefijo más largo; **si ninguno coincide, detenerse y pedir que se agregue a `MR_CONTEXTS`**, nunca adivinar el revisor.
-3. **Validar el estado de la rama:**
-   - la rama actual no es la rama destino;
-   - árbol de trabajo limpio (si hay cambios, sugerir `/changelogger` y `/commit` primero);
-   - hay *commits* respecto a `origin/<destino>` (`git fetch` antes de comparar); si no hay, detenerse;
-   - si la rama no tiene *upstream*, publicarla con `git push -u origin <rama>`; si va adelantada, `git push`;
-   - si ya existe un *merge request* abierto para la rama (`glab mr list --source-branch <rama>`), mostrar su liga y detenerse, sin duplicarlo.
-4. **Respetar la política del repositorio:** si el `AGENTS.md` del repositorio define qué cambios van directo a la rama principal sin *merge request* (por ejemplo, solo documentación) y los archivos de la rama (`git diff --name-only origin/<destino>...HEAD`) caen todos en esa categoría, avisarlo y preguntar antes de abrir el *merge request*.
-5. **Derivar título y descripción de los *commits* reales** (`git log origin/<destino>..HEAD`):
-   - **título:** con un solo *commit*, su asunto tal cual; con varios, un asunto de Commits Convencionales que los resuma, en inglés internacional (UK), igual que los *commits*;
-   - **descripción:** en el idioma principal del repositorio (la misma detección que `/changelogger`): qué hace, por qué y cómo se validó; fuente principal, las entradas nuevas del bloque del día de `CHANGELOG.md` y los cuerpos de los *commits*; nunca inventar validaciones que no ocurrieron;
-   - si la herramienta o el entorno definen una línea de atribución para descripciones de *pull* o *merge request*, terminar la descripción con ella;
-   - escribir la descripción en un archivo temporal y pasarla con `--description "$(cat <archivo>)"`.
-6. **Crear el *merge request*:**
+1. **Read the context without exposing the `.env`:** extract only `MR_CONTEXTS` (for example, `grep '^MR_CONTEXTS=' ~/rules/.env`); never print the whole file or other keys.
+2. **Detect the platform and the context:**
+   - normalise `git remote get-url origin` (`git@host:group/repo.git` and `https://host/group/repo.git` → `host/group/repo`);
+   - if the host is not GitLab (`github.com` or another), stop: this skill only opens merge requests with `glab`;
+   - pick the context by longest prefix; **if none matches, stop and ask for it to be added to `MR_CONTEXTS`**, never guess the reviewer.
+3. **Validate the state of the branch:**
+   - the current branch is not the target branch;
+   - the working tree is clean (if there are changes, suggest `/changelogger` and `/commit` first);
+   - there are commits ahead of `origin/<target>` (`git fetch` before comparing); if there are none, stop;
+   - if the branch has no upstream, publish it with `git push -u origin <branch>`; if it is ahead, `git push`;
+   - if a merge request is already open for the branch (`glab mr list --source-branch <branch>`), show its link and stop without duplicating it.
+4. **Respect the repository's policy:** if the repository's `AGENTS.md` defines which changes go straight to the main branch without a merge request (for example, documentation only) and every file of the branch (`git diff --name-only origin/<target>...HEAD`) falls in that category, say so and ask before opening the merge request.
+5. **Derive the title and description from the real commits** (`git log origin/<target>..HEAD`):
+   - **title:** with one commit, its subject as is; with several, one Conventional Commits subject that sums them up, in international English (UK), like the commits;
+   - **description:** in the repository's primary language (the same detection as `/changelogger`): what it does, why and how it was validated; main source, the new entries of today's block in `CHANGELOG.md` and the commit bodies; never invent validation that did not happen;
+   - if the tool or the environment defines an attribution line for pull or merge request descriptions, end the description with it;
+   - write the description to a temporary file and pass it with `--description "$(cat <file>)"`.
+6. **Create the merge request:**
 
    ```bash
-   glab mr create --source-branch <rama> --target-branch <destino> \
-     --title "<título>" --description "$(cat <archivo>)" \
-     --reviewer <revisor>[,<revisor>...] [--draft] --yes
+   glab mr create --source-branch <branch> --target-branch <target> \
+     --title "<title>" --description "$(cat <file>)" \
+     --reviewer <reviewer>[,<reviewer>...] [--draft] --yes
    ```
 
-7. **Verificar:** `glab mr view <iid>` muestra el estado abierto, la rama destino correcta y los revisores del contexto. Reportar la liga, el título y los revisores; no notificar por chat ni correo (eso lo decide el usuario).
+7. **Verify:** `glab mr view <iid>` shows it open, with the right target branch and the context's reviewers. Report the link, the title and the reviewers; do not notify anyone by chat or email (the user decides that).
 
-## Reglas críticas
+## Critical rules
 
-- El revisor y la empresa salen solo de `MR_CONTEXTS`; si falta el contexto, se detiene el flujo. Nunca copiar un revisor de otro repositorio, de un *merge request* anterior ni de estas reglas.
-- Nunca imprimir, registrar ni versionar el contenido de `~/rules/.env`.
-- Comandos no interactivos únicamente (`--yes`, descripción desde archivo); nunca editores.
-- No fusionar ni aprobar el *merge request*: esta *skill* solo lo abre. La invocación `/mr` es la autorización para publicar la rama y abrirlo; ante cualquier advertencia (árbol sucio, rama sin *commits*, política del repositorio, contexto ambiguo), detenerse y preguntar.
-- Título en inglés internacional (UK) y descripción en el idioma principal del repositorio; nunca mezclar idiomas dentro de la descripción.
+- The reviewer and the company come only from `MR_CONTEXTS`; without a context the flow stops. Never copy a reviewer from another repository, an earlier merge request or these rules.
+- Never print, log or commit the contents of `~/rules/.env`.
+- Non-interactive commands only (`--yes`, description from a file); never editors.
+- Do not merge or approve the merge request: this skill only opens it. The `/mr` invocation is the authorisation to publish the branch and open it; on any warning (dirty tree, branch without commits, repository policy, ambiguous context), stop and ask.
+- Title in international English (UK) and description in the repository's primary language; never mix languages inside the description.
+- The conversation with the user stays in Spanish Mexican.
 
-## Referencias
+## References
 
-- Flujo previo: `/changelogger` y `/commit` (`~/rules/cot/changelog.md`, `~/rules/cot/committing.md`)
-- Detección de plataforma y proyecto desde `origin`: `/release` (`~/rules/cot/release.md`)
-- Credenciales y datos sensibles: `~/rules/.env` (plantilla `.env.example`)
+- Previous flow: `/changelogger` and `/commit` (`~/rules/cot/changelog.md`, `~/rules/cot/committing.md`)
+- Platform and project detection from `origin`: `/release` (`~/rules/cot/release.md`)
+- Credentials and sensitive data: `~/rules/.env` (template `.env.example`)
