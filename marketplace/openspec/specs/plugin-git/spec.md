@@ -53,6 +53,10 @@ Before saving, the profile script SHALL check, on each forge host the profile re
 - **WHEN** the user has several keys and some are not registered on the forge
 - **THEN** each key is checked on its own and an unregistered key is never mistaken for another
 
+#### Scenario: Self-hosted forge on another port or SSH user
+- **WHEN** the target remote is `ssh://git@forge.example.com:2222/group/repo.git`
+- **THEN** the key check connects with the SSH user, host and port of that URL, and `core.sshCommand` keeps working without an entry in the user's SSH configuration
+
 ### Requirement: Creating and registering a key
 When the user has no suitable key, `/git:init` SHALL offer to create an ed25519 key with a name they choose and their profile email as its comment, refusing existing names and disallowed emails, print only its public key, open the forge's SSH-keys page and re-check up to three times.
 
@@ -228,6 +232,10 @@ Before each commit, `/git:commit` SHALL build the `Co-Authored-By` trailer from 
 - **WHEN** `/git:commit` is defined
 - **THEN** its frontmatter does not declare `context: fork`: a forked subagent cannot read the main session, so the trailer would name the wrong model or none
 
+#### Scenario: Repository opened through two paths
+- **WHEN** the same session has a transcript in two project folders because the repository is reached through a symbolic link and through its real path
+- **THEN** the helper reads the most recently written transcript of that session ID and prints the trailer, instead of failing
+
 ### Requirement: Push and verify
 After the last commit, `/git:commit` SHALL push (setting the upstream on the first push) and show the latest commits and branch status.
 
@@ -273,6 +281,17 @@ The request title SHALL be in international English (UK): the commit subject, or
 #### Scenario: Request opened
 - **WHEN** the request is created
 - **THEN** the skill reports its link, title and reviewers and stops
+
+### Requirement: Pull request check
+`/git:pr-check [base]` SHALL run the plugin's check script on the commits between the base and `HEAD` and report every failed gate: Conventional Commits subjects in international English (UK), a co-author trailer, no fixup commits, `CHANGELOG.md` changed only in the last commit with an insert-only diff in canonical format, and no stray files. It SHALL review atomicity and identity by hand and SHALL NOT fix or push anything unless asked.
+
+#### Scenario: Changelog edited in the middle of a series
+- **WHEN** a branch changes `CHANGELOG.md` in a commit that is not the last one
+- **THEN** the check fails and names that commit
+
+#### Scenario: Same check in CI
+- **WHEN** a merge or pull request is opened on a repository that adopted the check
+- **THEN** its CI runs the same script from a pinned version of the marketplace, with the title and description passed as data, never interpolated into the job
 
 ### Requirement: Strict release version
 `/git:release` SHALL take exactly one version matching `^v[0-9]+\.[0-9]+\.[0-9]+$` and stop to ask for it otherwise.

@@ -3,6 +3,12 @@
 "Origin" paths below are files of the public `rules` repository,
 <https://github.com/incognia/rules>, at the tag recorded as `{ORIGIN_REF}`.
 
+Licence of the origin: only `marketplace/` (these specs and the starter kit) is MIT. The other
+origin files named below (skills, CoTs, rulesets and scripts such as `scripts/commit_trailer.py`
+or `scripts/check-pr.sh`) are GPLv3. An instance whose own licence is GPLv3 may copy and adapt
+them; an instance under MIT or another licence uses them only as a description of the behaviour
+and writes its own implementation from these specs.
+
 ## 1. Parameters
 
 - [ ] 1.0 **Project gate:** choose `{PROJECT_MODE}`: `corporate` (company data in every profile: `{COMPANY_FIELDS}`, `{EMAIL_DOMAINS}`, the company's licence and `{TEAMS}`) or `personal` (flat profile, any email the owner has, their own licence). No later task starts until it is recorded
@@ -44,6 +50,7 @@
 - [ ] 4.10 Write `scripts/forge.py` (`info`, `normalise`; exit `3` on an unknown host) and the `/git:mr` skill for GitLab and GitHub
 - [ ] 4.11 Write the `/git:release` skill: version format, preconditions, tag history, SemVer check, annotated tag, notes from the changelog, fork safety
 - [ ] 4.12 Write `scripts/license.py` (`plan`, `apply`, markers, approval exit codes, the choice among `{LICENCES}`) and the `/git:license` skill with the `{ORG_NAMESPACES}` check, from the origin's `.agents/skills/licensing/SKILL.md`, `cot/licensing.md`, `rulesets/LICENSING.md` and `rulesets/ATTRIBUTION.md`
+- [ ] 4.12b Write `scripts/check_pr.sh` and the `/git:pr-check` skill from the origin's `scripts/check-pr.sh`, `rulesets/PR_CHECK.md` and `cot/pr_check.md`, with its tests, and document the CI job that runs it from a pinned marketplace version
 - [ ] 4.13 Validate the plugin, update the README table and its translations, and record the release in `CHANGELOG.md`
 - [ ] 4.14 From here on, commit the marketplace with its own changelog skill (the one of its `{FORMAT_MODE}`) and `/git:commit`
 

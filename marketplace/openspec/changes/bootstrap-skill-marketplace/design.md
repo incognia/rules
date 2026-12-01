@@ -274,6 +274,7 @@ recommendation.
 | `/git:commit` | `commit` (`cot/committing.md`) | Identity checked against the profile; per-session message file; gate accepts either changelog skill |
 | `/git:mr` | `mr` | GitHub pull requests too; reviewers from arguments, `AGENTS.md` or `CODEOWNERS` instead of a private `.env` |
 | `/git:release` | `release` (`rulesets/RELEASING.md`) | Fork-safe (`--repo` always); notes in the changelog's language |
+| `/git:pr-check` | `pr-check` (`rulesets/PR_CHECK.md`, `cot/pr_check.md`, `scripts/check-pr.sh`) | Shipped inside the plugin so the repository's CI can run it from a pinned marketplace version |
 | `/git:license` | `licensing` (`rulesets/LICENSING.md`, `ATTRIBUTION.md`) | Only licences in `{LICENCES}` (one fixed licence in `corporate`, a choice per repository in `personal`); author from the profile; footer between markers in every README translation |
 | `/ai:init` | `AGENTS.md`/`CLAUDE.md` rule of `rules` («Claude Code specifics») | Turned into a skill that migrates or fixes any repository |
 | `/sdd:readiness` | `sdd-readiness` (`rulesets/SDD_READINESS.md`) | Credentials per user in `{CONFIG_DIR}`; falls back to the wiki connector |
@@ -289,8 +290,8 @@ reduced to what a changelog needs).
 
 `backup`, `aws-naming`, `bmail`, `mail`, `kube`, `kubetbs`, `ssh-import`, `context`,
 `linguistics` (only as a reference file), `styling` (a `docs` plugin was added and removed
-the same day: its rules were one person's), `hedgedoc-commit` (one upstream project) and
-`pr-check` (pending: see Open Questions).
+the same day: its rules were one person's) and `hedgedoc-commit` (one upstream project).
+`pr-check` was carried over as `/git:pr-check` (see the table above).
 
 ## Risks / Trade-offs
 
@@ -363,7 +364,5 @@ change; users uninstall it with `/plugin uninstall <plugin>@{MARKETPLACE}`.
 
 ## Open Questions
 
-- **`pr-check`:** whether the personal pull-request check (`rulesets/PR_CHECK.md`) becomes
-  `/git:pr-check`. It can be added later as a new skill without changing these specs.
 - **Native fork for other agents:** Codex and Copilot CLI sessions travel as a hand-off pack
   until their formats are verified; a later change can promote them to native.

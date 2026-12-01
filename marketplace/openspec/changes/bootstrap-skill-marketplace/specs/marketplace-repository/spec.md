@@ -103,6 +103,17 @@ Each plugin SHALL be versioned on its own: MAJOR for a removed or renamed skill 
 - **WHEN** only a bug in a helper script is fixed in a plugin at `0.3.0`
 - **THEN** the plugin is released as `0.3.1`
 
+### Requirement: Retiring skills and plugins
+A skill or plugin SHALL be announced as deprecated for at least one MINOR release before it is removed: its description says so and names its replacement, and its `CHANGELOG.md` entry records the notice. The removal is a MAJOR release of the plugin (MINOR while `0.x`). Removing a plugin deletes its folder and its catalogue entry in one reviewed change, and the README says how to uninstall it.
+
+#### Scenario: Skill replaced by another
+- **WHEN** a skill is superseded by a new one in a plugin at `1.4.0`
+- **THEN** `1.5.0` ships both, with the old one marked deprecated and pointing to the new one, and the old one is removed no earlier than `2.0.0`
+
+#### Scenario: Plugin retired
+- **WHEN** a plugin is removed from the marketplace
+- **THEN** its folder and catalogue entry go in the same change and the README tells members to run `/plugin uninstall <plugin>@{MARKETPLACE}`
+
 ### Requirement: Skills are invoked with their plugin prefix
 Every skill SHALL be invoked as `/<plugin>:<skill>`; a skill name SHALL NOT repeat its plugin name, and no skill is offered without the prefix.
 
