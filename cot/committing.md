@@ -4,8 +4,8 @@ task: seguir COMMITTING.md (validar identidad y CHANGELOG preactualizado, commit
 dificultad: baja
 longitud_objetivo: corta
 validacion: CHANGELOG detectado como modificado, identidad confirmada y commit/push exitosos
-version: "1.6"
-last_updated: 2026-11-27
+version: "1.7"
+last_updated: 2026-12-08
 ---
 <!-- markdownlint-disable MD041 -->
 
@@ -15,6 +15,7 @@ Razonamiento:
 - Si `CHANGELOG.md` no tiene cambios respecto al repositorio, abortar y delegar la actualización a `/changelogger`.
 - *Commits* atómicos: cada *commit* representa un solo cambio lógico. Analiza `git status` y, si los cambios son de tipos mezclados (p. ej. `feat` + `fix`, `docs` + `refactor`), divídelos con `git add` selectivo; `CHANGELOG.md` viaja en el último *commit* de la serie.
 - `/commit` corre en la sesión principal, nunca en un subagente, para que el *trailer* acredite al modelo que hizo el trabajo.
+- Política de Git del repositorio: leer una vez por sesión la sección de Git o de *commits* del `AGENTS.md` del repositorio. Las ramas, los *merge requests*, el *push* directo a `main` y quién autoriza una serie de *commits* los decide ese archivo: si ya lo resuelve, seguirlo sin advertir ni pedir confirmación; mencionar el flujo solo cuando un cambio contradice una regla escrita ahí, citándola.
 - CRÍTICO: mensaje de *commit* SIEMPRE en inglés internacional (UK) con Conventional *Commits*; documentación en español mexicano.
 - El *push* debe ser simple (`git push`) siempre que el repositorio se haya configurado inicialmente (ver «~/rules/rulesets/GIT.md», sección de configuración inicial).
 

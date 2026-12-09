@@ -14,6 +14,7 @@ Razonamiento:
 - Idioma: las entradas se redactan en el idioma principal del repositorio, sea personal o laboral: español mexicano o inglés internacional (UK); si hay varios idiomas sin uno claramente principal, inglés internacional (UK); ver paso 4.
 - Flujo: verificar zona horaria actual → revisar orden cronológico → detectar duplicados → aplicar reglas lingüísticas → validar estructura.
 - Este CoT se ejecuta vía `/changelogger` antes de `/commit`; el flujo `/commit` no edita changelog y solo valida que exista diff en `CHANGELOG.md`.
+- Política de Git del repositorio: leer una vez por corrida la sección de Git o de *commits* del `AGENTS.md` del repositorio. Las ramas, los *merge requests*, el *push* directo a `main` y quién autoriza una serie de *commits* los decide ese archivo, no este CoT: si ya lo resuelve, no advertir, no recomendar otro flujo ni pedir confirmación sobre eso; solo mantener el CHANGELOG. Mencionar el flujo únicamente cuando un cambio contradice una regla escrita ahí, citándola.
 
 Pasos:
 0) Acción: ejecutar `git --no-pager status --short` para validar todos los cambios antes de cualquier otra operación.
@@ -62,6 +63,7 @@ Pasos:
    Decisión crítica:
    - Si YA EXISTE entrada para esa fecha: agregar nuevas viñetas tipadas (`- feat: ...`, `- docs: ...`) DENTRO de la entrada existente. NO crear encabezado nuevo.
    - Si NO existe: crear nuevo encabezado `## [YYYY-MM-DD] - Título descriptivo` en la posición correcta (arriba de todas las entradas).
+   Título del día: después de agregar viñetas, comprobar que el encabezado de hoy siga describiendo los cambios del día. Si solo describe los primeros, decirlo en el reporte y proponer un título para todo el bloque; nunca cambiarlo por iniciativa propia. Se reemplaza solo cuando el usuario lo ordena de forma explícita (`retitular: <título nuevo>` en los argumentos; también se acepta `retitle:`, que es el nombre que usan la *spec* del *marketplace* y sus *plugins*), y entonces cambia únicamente el título del encabezado de hoy: nunca su fecha ni el encabezado de otro bloque.
    Resultado: nunca dos encabezados con la misma fecha en el CHANGELOG.
 
 4) Acción: determinar el idioma principal del repositorio (personal o laboral) y validar consistencia de idioma en la nueva entrada.
@@ -81,6 +83,13 @@ Pasos:
    Formato requerido: `## [YYYY-MM-DD] - Título descriptivo`
    Validación: solo fecha sin hora, título en estilo oración (primera mayúscula + nombres propios)
    Resultado: encabezado conforme al formato establecido.
+5b) Acción: cubrir todos los cambios antes de escribir.
+   COMANDOS OBLIGATORIOS: `git --no-pager diff`, `git --no-pager diff --cached` y la lectura de cada archivo sin versionar que reporte el paso 0.
+   Leer el diff completo de cada archivo modificado y agrupar sus *hunks* por propósito. Cada viñeta describe todos los grupos del *commit* que la llevará: nunca una viñeta que nombre un grupo de un archivo y deje fuera los demás.
+   - Ningún archivo modificado se da por «sin cambios de contenido» sin haber leído su diff: si `git status` lo lista, tiene cambios y debe quedar cubierto por una viñeta.
+   - Si un archivo mezcla grupos (por ejemplo, un bloque sincronizado desde otro repositorio y correcciones propias): detenerse antes de escribir y reportar el archivo, cada grupo con sus *hunks* y las dos opciones: una viñeta por grupo en el mismo *commit*, o dividir el *commit* para que cada grupo viaje en el suyo. Escribir solo después de que el usuario elija.
+   - Si los argumentos de `/changelogger` ya dicen cómo agruparlos, seguirlos sin preguntar.
+   Resultado: lista, por archivo, de los grupos encontrados y de la viñeta que cubre cada uno; el reporte final la incluye.
 6) Acción: organizar cambios en viñetas tipadas dentro de la fecha.
    Formato de cada viñeta: `- tipo: descripción` (ej. `- feat: ...`, `- fix: ...`, `- docs: ...`)
    Tipo de los cambios a CoT y *skills*: nunca `docs:`; `feat:` si agregan comportamiento, `fix:` si lo corrigen y `refactor:` si solo lo reacomodan. `docs:` queda para lo que no cambia lo que hace el agente (una fecha, una liga o una errata).
@@ -115,7 +124,7 @@ Pasos:
 6c) Acción: validar diff mínimo inmediatamente después de cada edición.
    COMANDO OBLIGATORIO: `git --no-pager diff -- CHANGELOG.md`
    Criterio de aceptación obligatorio:
-   - En modo inserción incremental: solo líneas añadidas (`+`) en el bloque de la fecha objetivo.
+   - En modo inserción incremental: solo líneas añadidas (`+`) en el bloque de la fecha objetivo, más la única línea reemplazada del encabezado de hoy cuando el usuario ordenó retitularlo.
    - Cero líneas eliminadas (`-`) en todo `CHANGELOG.md`, salvo instrucción explícita del usuario para borrar o modo normalización del paso 0d (archivo no versionado; como Git no muestra *diff* de archivos no versionados, validar con `cat CHANGELOG.md` contra el formato canónico).
    - NUNCA editar líneas fuera de `DATE_CST` (día en turno) salvo instrucción explícita del usuario.
    Gestión de fallos:
@@ -182,6 +191,9 @@ ANTI-PATRONES PROHIBIDOS (detener y pedir confirmación si ocurre cualquiera):
 19. Intentar reanudar el flujo después de omitir el paso 0 o 0b en vez de reiniciar desde 0.
 20. Conservar un formato ajeno (Keep a Changelog, `[Unreleased]`, `### Added`) en un `CHANGELOG.md` no versionado y anteponerle un bloque canónico, de modo que convivan dos estilos.
 21. Agregar una viñeta que ya existe en el bloque `DATE_CST` para el mismo cambio, o producir un archivo distinto al repetir la corrida sobre el mismo estado.
+22. Dejar un archivo modificado sin viñeta, declararlo «sin cambios de contenido» sin leer su diff, o escribir una viñeta que cubre solo un grupo de los cambios de su *commit*.
+23. Cambiar el título del encabezado de hoy sin orden explícita del usuario, o tocar la fecha o el encabezado de otro bloque al retitular.
+24. Advertir, recomendar otro flujo o pedir confirmación sobre ramas, *merge requests* o *push* cuando el `AGENTS.md` del repositorio ya lo resuelve.
 
 Conclusión:
 - Entregar: CHANGELOG.md actualizado con nueva entrada en posición cronológica correcta, fecha CST precisa, idioma consistente con el idioma principal del repositorio, sea español mexicano o inglés internacional (UK), sin duplicados y con viñetas tipadas organizadas semánticamente.

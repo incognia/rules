@@ -174,13 +174,13 @@ Available skills (19):
 - **changelogger** — CHANGELOG.md maintenance with CST dates, in the repository's primary language
 - **pr-check** — Verify that a pull request follows the `/commit` and `/changelogger` conventions (gates automated by `scripts/check-pr.sh`) and report what would get it rejected
 - **release** — Semantic tag and release on GitHub or GitLab, notes derived from the CHANGELOG
-- **mr** — Open a GitLab merge request from the current branch, with the reviewer taken from the company context in `~/rules/.env` (`MR_CONTEXTS`) matched against `origin`
+- **mr** — Open a merge request on GitLab or a pull request on GitHub from the current branch, with reviewers from the arguments, the repository's `AGENTS.md` or `CODEOWNERS`, or the company context in `~/rules/.env` (`MR_CONTEXTS`)
 - **sdd-readiness** — Assess whether a Confluence spec is ready for OpenSpec and post the result as an ADF comment after a confirmed draft
 - **linguistics** — Apply Spanish Mexican linguistic rules
 - **context** — Quick project context detection
 - **backup** — File/directory backup with standard naming
 - **licensing** — Apply the licence of the project context (corporate: MIT held by the employer; personal: GPLv3 by default or MIT)
-- **git-init** — Initialise a repository with SSH, identity and remote
+- **git-init** — Initialise a repository with identity, an SSH-only remote and a key checked against the remote's forge
 - **ssh-import** — Import an SSH public key from GitHub into a server
 - **mail** — Compose and send OWA-compatible HTML email
 - **bmail** — Draft business email in English from templates

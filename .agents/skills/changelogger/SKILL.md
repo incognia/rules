@@ -29,6 +29,8 @@ When adding or updating entries in CHANGELOG.md for any project following rules 
    - Exists and canonical (tracked or not) → **incremental insertion mode** (steps 5 onwards).
    - Exists, tracked, not canonical → stop and report the deviations; never rewrite tracked history without explicit user instruction.
    - **Idempotency (MANDATORY, every mode)**: before adding a bullet, check whether the `DATE_CST` block already has a bullet of the same type for the same change (same file, same purpose); if so, do not add it. A second run with no new working-tree changes yields no diff, and two runs on the same state yield the same file.
+   - **Repository Git policy**: read the Git or commit section of the repository's `AGENTS.md` once per run. Branches, merge requests, pushing straight to `main` and who authorises a series of commits are that file's decision: when it settles them, do not warn, recommend another flow or ask about them; just maintain the changelog. Mention the workflow only when a change contradicts a rule written there, and quote it.
+   - **Cover every change (MANDATORY, before writing)**: read the full diff of every changed file (`git --no-pager diff`, `git --no-pager diff --cached` and each untracked file) and group its hunks by purpose. Each bullet describes every group of the commit that will carry it. A file that `git status` lists has changes: never report it as unchanged without reading its diff. When a file mixes groups, stop before writing and report the file, its groups and the two options (one bullet per group in the same commit, or splitting the commit); write only after the user chooses, unless the arguments already say how to group them. The final report lists, per file, the groups found and the bullet that covers each one.
 5. **Get CST date**: `DATE_CST=$(TZ=CST6 date +"%Y-%m-%d")` — NEVER use UTC with "CST" suffix
 6. **Check existing entries**: Verify if `## [YYYY-MM-DD]` already exists to avoid duplicate headings
 7. **Update the target date block** (reverse chronological order):
@@ -38,6 +40,7 @@ When adding or updating entries in CHANGELOG.md for any project following rules 
    - **Bullet order (MANDATORY)**: inside a date block, bullets are in reverse chronological order — the most recent change at the top, right under the day heading. When one run adds several bullets, order them by the atomic commits that will carry them: the last commit's bullet (the one that ships `CHANGELOG.md`) at the top, the first commit's at the bottom of the new group; `/commit` commits them bottom-up. Never reorder existing bullets.
    - **No intra-block blank line (MANDATORY)**: keep bullets contiguous inside the same date block; never add an empty line between bullets of that block.
    - **If the date does not exist**: create `## [YYYY-MM-DD] - Título descriptivo breve` at the top and add typed bullets.
+   - **Today's title**: after adding bullets, check that today's heading still names the day's changes. If it only describes the first ones, say so in the report and propose a title for the whole block; never change it on your own. Replace it only on an explicit order (`retitle: <new title>` in the arguments; `retitular:` is accepted as an alias), and then change only the title of today's heading: never its date, never another block's heading.
    - **Spacing rule (MANDATORY)**: keep exactly one blank line between the last bullet of the target date block and the next `## [YYYY-MM-DD]` heading.
    - **Fallback rule (MANDATORY, new date only)**: if insertion preview still shows no blank separator line after creating a new date block, switch immediately to a two-hunk edit (first hunk inserts the new block, second hunk enforces `blank line + next heading`).
    - Base format, Spanish Mexican:
@@ -85,7 +88,7 @@ When adding or updating entries in CHANGELOG.md for any project following rules 
 - Do NOT use subheadings like `### feat`/`### fix` inside a date entry
 - Keep exactly one blank line between consecutive date blocks (`## [YYYY-MM-DD]`)
 - Keep bullets contiguous within the same date block (no blank lines between bullets)
-- Incremental mode is insert-only by default: only `+` additions are allowed; deleting existing `CHANGELOG.md` lines requires explicit user instruction. The only exception is normalise mode (step 0d): an untracked, non-canonical file is rewritten in canonical form, never kept with two styles side by side
+- Incremental mode is insert-only by default: only `+` additions are allowed (plus the one replaced line of today's heading when the user ordered a retitle); deleting existing `CHANGELOG.md` lines requires explicit user instruction. The only exception is normalise mode (step 0d): an untracked, non-canonical file is rewritten in canonical form, never kept with two styles side by side
 - Deterministic and idempotent: the same repository state always yields the same `CHANGELOG.md`; re-running with no new changes yields no diff
 - Step 0 is mandatory: run `git --no-pager status --short` first to validate all current changes in the run
 - HARD STOP absolute: if step 0 (`git --no-pager status --short`) or the precise read of `CHANGELOG.md` lines `1-200` is missing in the current run, stop and restart from step 0; no other action is allowed
@@ -134,6 +137,9 @@ Forbidden anti-patterns:
 - Anchoring an existing-date insertion from the file's H1 (`# Historial de cambios` or `# Changelog`) or replacing the file-top section instead of the micro-block anchor.
 - Accepting a patch that deletes separator blank lines when the goal is only to prepend bullets in the current-day block.
 - Deleting any existing `CHANGELOG.md` line during incremental insertion without explicit user instruction.
+- Leaving a changed file without a bullet, calling it unchanged without reading its diff, or writing a bullet that covers only one group of its commit's changes.
+- Retitling today's heading without an explicit order, or touching its date or another block's heading.
+- Warning about branches, merge requests or pushing when the repository's `AGENTS.md` already settles them.
 
 ## References
 

@@ -163,7 +163,7 @@ Both changelog skills SHALL pick a mode from the file's state: create when missi
 - **THEN** it changes nothing, reports the deviations and suggests `/git:changelogger`
 
 ### Requirement: Insert-only, idempotent changelog edits
-A changelog skill SHALL only add lines inside today's block, never edit or reorder older blocks without an explicit instruction, and SHALL produce no diff when run again with no new changes.
+A changelog skill SHALL only add lines inside today's block, with one exception: the title of today's heading, replaced in place on the user's explicit order. It SHALL never edit or reorder older blocks without an explicit instruction, and SHALL produce no diff when run again with no new changes.
 
 #### Scenario: Re-run without new changes
 - **WHEN** a changelog skill runs twice on the same repository state
@@ -173,12 +173,45 @@ A changelog skill SHALL only add lines inside today's block, never edit or reord
 - **WHEN** the diff after an edit shows a removed line or a change outside today's block
 - **THEN** the skill discards the attempt and stops after three failed attempts
 
+### Requirement: Bullets cover every group of their commit
+Before writing, a changelog skill SHALL read the full diff of every changed file and group its hunks by purpose, and each bullet SHALL describe every group of the commit that carries it. When one file mixes groups, the skill SHALL stop before writing and let the user choose between one bullet per group and splitting the commit.
+
+#### Scenario: Shared block plus fixes of its own
+- **WHEN** a file's diff carries a block synchronised from another repository plus fixes of its own
+- **THEN** the skill writes nothing, reports both groups with their hunks and the two options, and writes only after the user chooses
+
+#### Scenario: Grouping given in advance
+- **WHEN** the caller's arguments already say how to group the changes
+- **THEN** the skill follows them without asking
+
 ### Requirement: Changelog bullets follow the commit plan
 When one run adds several bullets, they SHALL be ordered by the atomic commits that will carry them: the bullet of the last commit (the one that carries `CHANGELOG.md`) on top. The changelog skills SHALL NOT commit.
 
 #### Scenario: Three atomic commits
 - **WHEN** a change will be committed as a fix, a feature and a documentation commit, in that order
 - **THEN** today's block shows the documentation bullet first, then the feature, then the fix
+
+### Requirement: Today's title follows the day's changes
+After adding bullets, a changelog skill SHALL check that today's heading still names the day's changes and, when it only describes the first ones, report it and propose a title for the whole block. It SHALL change the title only on the user's explicit order, and then only today's title: never the date, never another block's heading.
+
+#### Scenario: Title of the first change only
+- **WHEN** today's block, titled after its first commit, receives bullets on other subjects
+- **THEN** the skill keeps the title, says it no longer covers the block and proposes one
+
+#### Scenario: Explicit retitle
+- **WHEN** the user runs the skill with `retitle: <title>`
+- **THEN** only the title of today's heading changes, and the diff shows that one replaced line plus any added bullets
+
+### Requirement: The repository's Git policy is not asked again
+`/git:changelog`, `/git:changelogger` and `/git:commit` SHALL read the Git or commit section of the repository's `AGENTS.md` (or `CLAUDE.md`) and SHALL NOT warn, recommend another flow or ask for confirmation about what it settles: direct pushes to the default branch, a branch and request per change, who authorises a chain of commits.
+
+#### Scenario: Direct pushes authorised
+- **WHEN** `AGENTS.md` says one order from the owner authorises the whole chain and commits go straight to the default branch
+- **THEN** neither changelog skill nor `/git:commit` asks for a branch, a request or a confirmation
+
+#### Scenario: Change against a stated rule
+- **WHEN** a change contradicts a rule that `AGENTS.md` states
+- **THEN** the skill quotes that rule instead of giving its own advice
 
 ### Requirement: Identity check before committing
 Once per session and repository, `/git:commit` SHALL check that the repository's `user.name` and `user.email` match the profile, the email is in `{EMAIL_DOMAINS}` (corporate instances), `core.sshCommand` uses the profile key and `origin` is SSH; any mismatch stops it and suggests `/git:init`.

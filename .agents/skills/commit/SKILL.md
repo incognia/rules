@@ -97,6 +97,7 @@ Forbidden anti-patterns:
 - Always use `git commit -F "$MSG"` with this session's message file, never `git commit -m`
 - Atomic commits: one logical change per commit, staged selectively; `CHANGELOG.md` travels with the last one
 - Re-run `scripts/commit_trailer.py` before every commit
+- Follow the Git policy of the repository's `AGENTS.md` (branches, merge requests, pushing to `main`, who authorises a series of commits): when it settles them, do not warn or ask about them; mention the workflow only when a change contradicts a rule written there, and quote it
 - In `$MSG`, keep bullets left-aligned and wrap long lines with aligned continuation indentation
 - `CHANGELOG.md` format maintenance belongs to `/changelogger` + `~/rules/cot/changelog.md`
 - A change to a CoT or a skill is never `docs:`: new behaviour is `feat:`, a correction is `fix:`, a reshuffle with no behaviour change is `refactor:`; `docs:` only for what does not change what the agent does (a date, a link, a typo)
