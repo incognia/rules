@@ -5,7 +5,7 @@ description: "Estándares, filosofía y cadenas de razonamiento (CoT) que guían
 
 # Reglas técnicas: prompts y CoT para acelerar el contexto de los LLM
 
-*Última modificación: 27 de noviembre de 2026, 16:40 (CST)*
+*Última modificación: 8 de diciembre de 2026, 22:05 (CST)*
 
 [![CI](https://github.com/incognia/rules/actions/workflows/ci.yaml/badge.svg)](https://github.com/incognia/rules/actions/workflows/ci.yaml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
@@ -281,12 +281,12 @@ sequenceDiagram
   - `/changelogger` — mantenimiento de CHANGELOG.md con fechas CST, en el idioma principal del repositorio
   - `/pr-check [rama-base]` — verificar que un *pull request* cumple las reglas de `/commit` y `/changelogger` (formato de *commits*, `Co-Authored-By`, CHANGELOG, archivos ajenos, plantilla y OpenSpec) con `scripts/check-pr.sh`, e informar qué lo haría rechazar
   - `/release vX.Y.Z` — publicar *tag* y *release* en GitHub o GitLab con notas derivadas del CHANGELOG
-  - `/mr [rama-destino] [draft]` — abrir un *merge request* en GitLab desde la rama actual, con el revisor del contexto de empresa (`MR_CONTEXTS` en `~/rules/.env`) según el `origin`
+  - `/mr [rama-destino] [draft] [@revisor ...]` — abrir un *merge request* en GitLab o un *pull request* en GitHub desde la rama actual, con los revisores de los argumentos, del `AGENTS.md` o `CODEOWNERS` del repositorio, o del contexto de empresa (`MR_CONTEXTS` en `~/rules/.env`)
   - `/linguistics <archivo>` — aplicar reglas de español mexicano
   - `/context` — detección rápida de contexto de proyecto
   - `/backup` — respaldo con nomenclatura estándar
   - `/licensing` — licenciamiento según el contexto (laboral: MIT a nombre del empleador; personal: GPLv3 o MIT)
-  - `/git-init <personal|laboral> <llave> <url> <rama>` — inicializar repo con SSH (mismos argumentos que `scripts/git-init-context.sh`)
+  - `/git-init <personal|laboral> <llave> <url> <rama>` — inicializar repo con SSH y comprobar que la llave autentica en la forja del remoto; crea una llave ed25519 si ninguna funciona (mismos argumentos que `scripts/git-init-context.sh`)
   - `/ssh-import <faraday|cad>` — importar llave SSH desde GitHub a un servidor
   - `/mail <owa|mac|graph> <delivery|generic> <asunto>` o `/mail token` — componer y enviar correo HTML compatible con OWA, o revisar el *token* de Graph
   - `/bmail <plantilla> <asunto>` — redactar correo empresarial en inglés con plantillas
@@ -304,7 +304,7 @@ sequenceDiagram
 ## Herramientas y scripts
 
 - Sincronización: scripts/sync_global.sh en macOS, Linux y WSL, y scripts/sync_global.ps1 en Windows nativo (instalan *skills* y *workflows* globales; detalles en [docs/SYNC.md](./docs/SYNC.md))
-- Git (tras `git init`): `scripts/git-init-context.sh <personal|laboral> <llave> <url_remota> <rama>` (no interactivo)
+- Git (tras `git init`): `scripts/git-init-context.sh <personal|laboral> <llave> <url_remota> <rama>` (no interactivo; comprueba la llave contra la forja y, con `--new-key`, crea una ed25519)
 - Python con parches vigentes: `scripts/python_check.py`, que importan todos los *scripts* de Python y sale con código 10 en un intérprete sin soporte o sin parches
 - Atribución de *commits*: `scripts/commit_trailer.py` (imprime el *trailer* `Co-Authored-By` del modelo de la sesión activa en Claude Code, Codex, Copilot CLI o Antigravity CLI `agy`; `--tool` fuerza la herramienta; `--message-file` imprime la ruta del archivo de mensaje propio de la sesión, para que dos sesiones en paralelo no compartan `/tmp/commit-msg.txt`)
 - Verificación de *pull requests*: `scripts/check-pr.sh --base <rama>` (comprueba las puertas de `/commit` y `/changelogger`; se configura por proyecto con `.github/pr-check.conf`; pruebas en `scripts/tests/check-pr.test.sh`)

@@ -322,7 +322,6 @@ headers without reading the implementation. An instance verifies them first.
 - The two gates and the instance data file (`k1` hard-codes one corporate, multinational
   instance).
 - Licences chosen per repository in `personal` mode, and signatures taken from the profile.
-- `{LOCAL_TZ}` as a POSIX string (`k1`'s `/git:changelogger` uses an IANA name).
 - The per-session message file printed by the trailer helper with a `mktemp` fallback
   (`k1` has a separate script that stops without a session id).
 
