@@ -3,7 +3,7 @@ domain: workflow
 task: inicializar repo con Git y SSH (sin HTTPS) siguiendo GIT.md
 dificultad: baja
 longitud_objetivo: corta
-validacion: repo inicializado, identidad correcta, SSH forzado, remoto en SSH y primer push exitoso
+validacion: repo inicializado, identidad correcta, SSH forzado, remoto en SSH, llave comprobada en la forja del remoto y primer push exitoso
 ---
 <!-- markdownlint-disable MD041 -->
 
@@ -26,7 +26,14 @@ Pasos (opción recomendada: *script* no interactivo):
    - Llave predeterminada: `incognia` (personal) o `kone` (laboral); rama predeterminada: `main`; la URL remota es opcional y debe ser SSH (`git@…` o `ssh://…`).
    Nota: sin argumentos el *script* es interactivo; un agente siempre debe pasarle al menos el contexto.
 3) Acción: revisar el bloque `=== CONFIGURATION ===` que imprime el *script*.
-   Resultado: identidad, `core.sshCommand`, remoto y rama correctos. Si avisa que la llave no existe, revisar `ls ~/.ssh/` y repetir con la llave correcta.
+   Resultado: identidad, `core.sshCommand`, remoto y rama correctos.
+3b) Acción: revisar el bloque `=== KEY CHECK ===`, que aparece cuando hay `origin`.
+   El *script* ofrece solo esa llave a la forja del remoto (`ssh -T`, sin `~/.ssh/config` ni agente, con el usuario, el *host* y el puerto de la URL) y prueba `git ls-remote origin HEAD`.
+   - `Result: OK`: continuar. Si `Access:` dice que `origin` todavía no responde, avisarlo: el repositorio puede no existir aún, estar vacío o la cuenta no tener acceso.
+   - Código de salida 3: la llave no existe, no autentica en esa forja o pertenece a otra cuenta que la del contexto. Listar `ls ~/.ssh/*.pub`, preguntar cuál usar y repetir; nunca adivinar.
+   - Si ninguna llave funciona y el usuario acepta: `bash ~/rules/scripts/git-init-context.sh --new-key <personal|laboral> <nombre> <host de la forja>` crea una llave ed25519, se niega a reutilizar un nombre y muestra solo la llave pública y la página de la forja donde se registra. Esperar a que el usuario confirme el registro y repetir el paso 2 con esa llave; detenerse tras tres comprobaciones fallidas.
+   - Línea `Advice:` (llave RSA, ECDSA o DSA que sí funciona): recomendar una vez cambiarla por una ed25519 y ofrecer crearla, sin bloquear; la llave vieja nunca se borra.
+   Resultado: la llave configurada autentica en la forja del remoto con la cuenta esperada.
 4) Acción: primer *commit* no interactivo, siguiendo el flujo normal.
    Resultado: crear `CHANGELOG.md` con `/changelogger` y después aplicar `/commit` (o «~/rules/cot/committing.md»), que construye el archivo de mensaje de la sesión (`$MSG`, de `scripts/commit_trailer.py --message-file`) y hace `git commit -F "$MSG"`.
 5) Acción: primer *push* con *upstream*.

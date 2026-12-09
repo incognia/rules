@@ -66,6 +66,8 @@ Recibe los mismos argumentos que el *skill* `/git-init`; sin argumentos, pregunt
 - Configura `core.sshCommand` con la llave indicada (predeterminada: `~/.ssh/incognia` en personal y `~/.ssh/kone` en laboral).
 - Define la rama predeterminada (`main` si no indicas otra).
 - Configura `origin` si pasas una URL SSH (`git@…` o `ssh://…`); rechaza las URL HTTPS.
+- Si hay `origin`, comprueba la llave: se la ofrece sola a la forja del remoto (sin `~/.ssh/config` ni agente), confirma que autentica con la cuenta del contexto y prueba `git ls-remote origin HEAD`. Sale con código 3 si la llave no existe, no autentica o es de otra cuenta.
+- Con `--new-key <personal|laboral> <nombre> [host]` crea una llave ed25519 y muestra solo la llave pública y la página de la forja donde se registra. Una llave RSA, ECDSA o DSA que funciona se sigue usando, con la recomendación de cambiarla; la vieja nunca se borra.
 
 Al finalizar, podrás usar `git push` directamente.
 
