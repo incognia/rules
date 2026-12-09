@@ -20,6 +20,10 @@ Gotchas already paid for once:
   which node caused it. For Jira content, put `code` alone on its own text node; if you also want emphasis,
   use a *separate* adjacent text node with only `["strong"]` (or just drop the emphasis).
 """
+import python_check
+
+python_check.require()
+
 import json
 import re
 

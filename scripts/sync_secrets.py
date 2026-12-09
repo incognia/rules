@@ -15,6 +15,10 @@ Exit codes: 0 = in sync (or written), 1 = out of sync (--check) or bad input,
 2 = a source file is missing.
 """
 
+import python_check
+
+python_check.require()
+
 import argparse
 import os
 from pathlib import Path

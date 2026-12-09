@@ -7,6 +7,10 @@ With --message-file it prints instead the path of the session's own commit messa
 so parallel sessions on one machine never share /tmp/commit-msg.txt.
 """
 
+import python_check
+
+python_check.require()
+
 import argparse
 import json
 import os

@@ -20,6 +20,10 @@ Credentials: GRAPH_CLIENT_ID and GRAPH_TENANT_ID in ~/rules/.env (legacy fallbac
 ~/.secrets.yaml under the GRAPH_API key)
 """
 
+import python_check
+
+python_check.require()
+
 import urllib.request
 import urllib.parse
 import urllib.error

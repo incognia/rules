@@ -28,6 +28,9 @@ fi
 
 # ==================== CONFIGURATION ====================
 
+# Refuse to run the embedded Python on an unsupported or unpatched interpreter (exit code 10).
+python3 "$CONFLUENCE_LIB_SCRIPT_DIR/python_check.py" >/dev/null || exit 10
+
 CONFLUENCE_USER_EMAIL="${JIRA_USER_EMAIL:-${JIRA_EMAIL:-}}"
 CONFLUENCE_USER_TOKEN="${JIRA_USER_TOKEN:-${JIRA_TOKEN:-}}"
 CONFLUENCE_BASE="${CONFLUENCE_BASE:-}"  # required: set it in .env (https://<site>.atlassian.net/wiki)

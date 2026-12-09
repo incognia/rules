@@ -305,6 +305,7 @@ sequenceDiagram
 
 - Sincronización: scripts/sync_global.sh en macOS, Linux y WSL, y scripts/sync_global.ps1 en Windows nativo (instalan *skills* y *workflows* globales; detalles en [docs/SYNC.md](./docs/SYNC.md))
 - Git (tras `git init`): `scripts/git-init-context.sh <personal|laboral> <llave> <url_remota> <rama>` (no interactivo)
+- Python con parches vigentes: `scripts/python_check.py`, que importan todos los *scripts* de Python y sale con código 10 en un intérprete sin soporte o sin parches
 - Atribución de *commits*: `scripts/commit_trailer.py` (imprime el *trailer* `Co-Authored-By` del modelo de la sesión activa en Claude Code, Codex, Copilot CLI o Antigravity CLI `agy`; `--tool` fuerza la herramienta; `--message-file` imprime la ruta del archivo de mensaje propio de la sesión, para que dos sesiones en paralelo no compartan `/tmp/commit-msg.txt`)
 - Verificación de *pull requests*: `scripts/check-pr.sh --base <rama>` (comprueba las puertas de `/commit` y `/changelogger`; se configura por proyecto con `.github/pr-check.conf`; pruebas en `scripts/tests/check-pr.test.sh`)
 - Verificación del *marketplace*: `scripts/check-marketplace.sh` (valida las *specs* con OpenSpec, su sincronía con el *change* y el kit de arranque; también corre en el CI)

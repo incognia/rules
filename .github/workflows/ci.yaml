@@ -86,6 +86,11 @@ jobs:
         run: |
           find . -type f -name '*.py' -not -path './node_modules/*' -print0 \
             | xargs -0 -r python3 -m py_compile
+      - name: Compare the copies of python_check.py
+        run: |
+          cmp scripts/python_check.py scripts/atlassian/python_check.py
+          diff <(sed 's/^ENV_PREFIX = .*//' scripts/python_check.py) \
+               <(sed 's/^ENV_PREFIX = .*//' marketplace/kit/skeleton/scripts/python_check.py)
 
   gitleaks:
     name: Secret scanning

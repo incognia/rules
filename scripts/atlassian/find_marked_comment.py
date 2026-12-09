@@ -15,6 +15,10 @@ Prints JSON: {"thread_id": <root comment id of the latest marked comment, or nul
 "last_id": <latest marked comment or reply>, "last_created": <ISO timestamp>,
 "count": <marked comments found>}.
 """
+import python_check
+
+python_check.require()
+
 import argparse
 import base64
 import json
