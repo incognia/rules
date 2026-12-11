@@ -37,7 +37,7 @@ kit/
    cp -R ~/rules/marketplace/kit/skeleton/. .
    ```
 
-2. Decide los dos *gates* y copia la plantilla que corresponda como `plugins/git/scripts/instance.json` cuando construyas el *plugin* `git`:
+2. Decide los dos *gates* y copia la plantilla que corresponda como `plugins/git/scripts/instance.json` cuando construyas el *plugin* `git`. Además de los *gates*, la plantilla lleva la forja principal (`forge_host`), los espacios de nombres cuyos repositorios son de la organización (`org_namespaces`) y el idioma del pie de licencia (`licence_footer_language`):
 
    | *Gate* | Opciones | Plantilla de ejemplo |
    |--------|----------|----------------------|

@@ -1,8 +1,11 @@
 {
   "project_mode": "personal",
   "org": "Your Name",
+  "org_namespaces": ["your-username"],
+  "forge_host": "github.com",
   "licence_holder": "Your Name",
   "licences": ["GPL-3.0-or-later", "MIT"],
+  "licence_footer_language": "es-MX",
   "email_domains": [],
   "company_fields": [],
   "format_mode": "regional",

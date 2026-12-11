@@ -1,8 +1,11 @@
 {
   "project_mode": "corporate",
   "org": "Example Organisation",
+  "org_namespaces": ["example-org"],
+  "forge_host": "gitlab.com",
   "licence_holder": "Example Organisation Ltd",
   "licences": ["MIT"],
+  "licence_footer_language": "en",
   "email_domains": ["example.com"],
   "company_fields": ["team", "role", "job_title", "email_signature"],
   "format_mode": "multinational",
