@@ -87,8 +87,8 @@ Pasos:
    COMANDOS OBLIGATORIOS: `git --no-pager diff`, `git --no-pager diff --cached` y la lectura de cada archivo sin versionar que reporte el paso 0.
    Leer el diff completo de cada archivo modificado y agrupar sus *hunks* por propósito. Cada viñeta describe todos los grupos del *commit* que la llevará: nunca una viñeta que nombre un grupo de un archivo y deje fuera los demás.
    - Ningún archivo modificado se da por «sin cambios de contenido» sin haber leído su diff: si `git status` lo lista, tiene cambios y debe quedar cubierto por una viñeta.
-   - Si un archivo mezcla grupos (por ejemplo, un bloque sincronizado desde otro repositorio y correcciones propias): detenerse antes de escribir y reportar el archivo, cada grupo con sus *hunks* y las dos opciones: una viñeta por grupo en el mismo *commit*, o dividir el *commit* para que cada grupo viaje en el suyo. Escribir solo después de que el usuario elija.
-   - Si los argumentos de `/changelogger` ya dicen cómo agruparlos, seguirlos sin preguntar.
+   - Si un archivo mezcla grupos (por ejemplo, un bloque sincronizado desde otro repositorio y correcciones propias): no detenerse ni preguntar. Escribir una viñeta por grupo, cada una para su propio *commit* atómico, y anotar en el reporte qué *hunks* de ese archivo van con cada viñeta, para que `/commit` los prepare por separado.
+   - Si los argumentos de `/changelogger` piden otra agrupación (por ejemplo, un solo *commit*), seguirlos.
    Resultado: lista, por archivo, de los grupos encontrados y de la viñeta que cubre cada uno; el reporte final la incluye.
 6) Acción: organizar cambios en viñetas tipadas dentro de la fecha.
    Formato de cada viñeta: `- tipo: descripción` (ej. `- feat: ...`, `- fix: ...`, `- docs: ...`)
