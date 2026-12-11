@@ -5,6 +5,17 @@ Defines the repository of a Claude Code plugin marketplace for any organisation:
 
 ## Requirements
 
+### Requirement: Dedicated marketplace repository
+Each instance SHALL build its marketplace in a new repository of its own on `{GIT_HOST}`. The origin repository at `{ORIGIN_REF}` and the reference instance are references only: their specs, kit, skills and plugins are copied or consulted, and nothing of the instance is built or committed in them.
+
+#### Scenario: Starting an instance
+- **WHEN** an organisation starts its marketplace from these specs
+- **THEN** it creates a new repository, copies the kit and the change into it and works every task there, and the origin's `marketplace/` folder stays unchanged
+
+#### Scenario: Consulting the reference instance
+- **WHEN** a task needs to see how the reference instance solved something
+- **THEN** it reads that repository as an example and writes its own files in the new repository, with no commit or branch in the reference instance
+
 ### Requirement: Marketplace catalogue
 The repository SHALL hold its catalogue at `.claude-plugin/marketplace.json` with `name` set to `{MARKETPLACE}`, a `description` in every `{DESCRIPTION_LANGUAGES}`, an `owner` naming `{ORG}`, and a `plugins` list with one entry per published plugin.
 

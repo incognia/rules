@@ -1,8 +1,10 @@
 # *Marketplace* de *plugins* para Claude Code: especificación genérica
 
-*Última modificación: 8 de diciembre de 2026, 21:57 (CST)*
+*Última modificación: 11 de diciembre de 2026, 15:58 (CST)*
 
 Proyecto de OpenSpec que especifica cómo construir **desde cero** un *marketplace* de *plugins* y *skills* de Claude Code para cualquier organización o proyecto. Nace de llevar a *plugins* reutilizables las *skills* personales de este repositorio (`.agents/skills/`, `cot/` y `rulesets/`) y toma como referencia de resultado el *marketplace* `k1`, que es solo un ejemplo de instancia, no un requisito.
+
+> **Aquí no se construye ningún *marketplace*.** Esta carpeta es la referencia: las *specs*, el *change* y el kit que cada organización copia a un repositorio **nuevo y propio**, donde trabaja las tareas y archiva el *change*. Ningún archivo de una instancia vive en `rules`. Así se hizo `k1`: es un *marketplace* ya armado en su propio repositorio, que sigue creciendo ahí y fue la referencia de estas *specs*; una instancia nueva lo consulta como ejemplo, pero no se arma dentro de él.
 
 ## Qué contiene
 
@@ -45,7 +47,7 @@ Una capacidad por *plugin* y dos compartidas por todos:
 
 | Capacidad | Qué cubre | Requisitos |
 |-----------|-----------|-----------:|
-| `marketplace-repository` | Estructura del repositorio y del catálogo (`marketplace.json`), manifiesto de cada *plugin*, versionado semántico por *plugin*, validación con `claude plugin validate`, instalación por SSH, actualizaciones, revisión por equipo, página de catálogo opcional y los *gates* de tipo de proyecto y de formato | 24 |
+| `marketplace-repository` | Repositorio propio de cada instancia, estructura del repositorio y del catálogo (`marketplace.json`), manifiesto de cada *plugin*, versionado semántico por *plugin*, validación con `claude plugin validate`, instalación por SSH, actualizaciones, revisión por equipo, página de catálogo opcional y los *gates* de tipo de proyecto y de formato | 25 |
 | `cross-cutting-rules` | Python con parches de seguridad vigentes, secretos que nunca llegan al repositorio, las salidas ni la conversación, idioma de la conversación según el perfil, fechas para personas según el formato y marcas de tiempo de máquina en UTC, documentación multilingüe sincronizada, comandos no interactivos, confirmación antes de publicar o crear, firma del contenido saliente desde el perfil y llaves SSH ed25519 (las de otro algoritmo se recomienda cambiarlas, sin bloquear) | 20 |
 | `plugin-git` | Perfil e identidad (`/git:init`, con datos de la compañía en modo corporativo y una llave válida por forja de cada repositorio objetivo, generada si hace falta), CHANGELOG en UTC (`/git:changelog`) y en hora local (cadena POSIX) con el idioma del repositorio (`/git:changelogger`), elegidos por el *gate* de formato, con viñetas que cubren todo el diff y título del día corregible solo con orden explícita, *commits* atómicos con su *gate* (`/git:commit`), *merge requests* y *pull requests* (`/git:mr`), *releases* (`/git:release`), verificación de *pull requests* (`/git:pr-check`) y licencia (`/git:license`: una fija en modo corporativo, a elegir por repositorio en modo personal), en GitLab y GitHub, sin repetir lo que la política de Git del `AGENTS.md` ya resolvió | 39 |
 | `plugin-ai` | `AGENTS.md` como única fuente de instrucciones y un `CLAUDE.md` de texto que lo importa (`/ai:init`) | 6 |
@@ -99,7 +101,7 @@ Todo valor propio de una organización aparece en las *specs* como un parámetro
 
 Este repositorio es público: ni las *specs* ni el ejemplo llevan direcciones internas, nombres de máquinas, rutas de secretos ni proyectos internos de ninguna organización.
 
-## Cómo replicarlo en otro proyecto
+## Cómo armar un *marketplace* en su propio repositorio
 
 ```mermaid
 flowchart LR
@@ -109,13 +111,13 @@ flowchart LR
     D -->|openspec archive| E["specs de la instancia"]
 ```
 
-1. Elige un *tag* del repositorio público <https://github.com/incognia/rules> (será `{ORIGIN_REF}` en tu `design.md`) y clónalo aparte:
+1. Crea en tu forja el repositorio nuevo del *marketplace* y clónalo: todos los pasos siguientes corren en él, nunca en `rules`. Elige un *tag* del repositorio público <https://github.com/incognia/rules> (será `{ORIGIN_REF}` en tu `design.md`) y clónalo aparte:
 
    ```bash
    git clone --depth 1 --branch <tag> https://github.com/incognia/rules.git ../rules-origin
    ```
 
-2. En el repositorio nuevo, copia el kit de arranque (MIT, como todo `marketplace/`; los detalles están en `marketplace/kit/README.md`). No se copia `kit/` entero: solo `skeleton/` va tal cual a la raíz, y `templates/` y `ci/` se toman pieza por pieza:
+2. Desde la raíz del repositorio nuevo, copia el kit de arranque (MIT, como todo `marketplace/`; los detalles están en `marketplace/kit/README.md`). No se copia `kit/` entero: solo `skeleton/` va tal cual a la raíz, y `templates/` y `ci/` se toman pieza por pieza:
    - `kit/skeleton/` es la raíz del *marketplace*: `.claude-plugin/marketplace.json`, un *plugin* de ejemplo (la *skill* `hello` en línea y `report` con *fork*, con `scripts/` y `references/`), `scripts/python_check.py` con sus pruebas, `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `RELEASING.md`, `README.md` y `.gitignore`;
    - de `kit/templates/`, el `instance.*.json` del modo de proyecto (como `scripts/instance.json` del *plugin* `git`) y el `CHANGELOG.*.md` del modo de formato;
    - de `kit/ci/`, el CI de tu forja.

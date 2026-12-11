@@ -3,6 +3,11 @@
 **Nota:** Todas las fechas están en zona horaria CST de Ciudad de México (UTC-6).
 
 <!-- markdownlint-disable MD013 MD024 MD022 MD032 -->
+## [2026-12-11] - Armar cada *marketplace* en su propio repositorio y ampliar la plantilla de instancia
+
+- docs: aclarar que cada *marketplace* se arma en un repositorio nuevo y propio, nunca en `rules` ni en el repositorio de la instancia de referencia `k1`, con una nota inicial y la sección «Cómo armar un *marketplace* en su propio repositorio» en `marketplace/README.md` (con el conteo de `marketplace-repository` de 24 a 25 y la fecha de «Última modificación»), el paso 1 de `marketplace/kit/README.md`, un párrafo en `marketplace/openspec/config.yaml`, el *change* `bootstrap-skill-marketplace` (*proposal*, *design* con un nuevo *non-goal* y el paso 1 de la instancia nueva, el requisito «Dedicated marketplace repository» con sus dos escenarios en el delta y la tarea 2.0 para crear el repositorio, con la copia del kit como 2.1) y las *specs* canónicas de `marketplace/openspec/specs/`
+- docs: agregar a las plantillas `marketplace/kit/templates/instance.corporate.json` y `instance.personal.json` las llaves `org_namespaces`, `forge_host` y `licence_footer_language`, explicarlas en el paso 2 de `marketplace/kit/README.md` y listarlas en la tarea 4.4 de `tasks.md` del *change* `bootstrap-skill-marketplace`
+
 ## [2026-12-08] - Exigir Python con parches, comprobar la llave SSH de `/git-init` y abrir *pull requests* con `/mr`
 
 - docs: actualizar la fecha de «Última modificación» de `README.md` y `marketplace/README.md`, subir a 39 el conteo de requisitos de `plugin-git` en la tabla de `marketplace/README.md` con las capacidades nuevas de CHANGELOG y política de Git, y quitar de `design.md` del *change* `bootstrap-skill-marketplace` la nota de que `/git:changelogger` de `k1` usaba un nombre IANA para `{LOCAL_TZ}`

@@ -15,6 +15,11 @@ context: |
   cot/, rulesets/) carried into reusable plugins. Reference result: the `k1` marketplace,
   which is an example instance, never a requirement.
 
+  This project is a reference, not a marketplace: it holds the specification, the change
+  and the starter kit that an instance copies. Every marketplace is built in a new
+  repository of its own, as the reference instance `k1` was; nothing of a new instance is
+  built in this repository or in the reference instance's repository.
+
   Language: every OpenSpec artifact (specs, proposal, design, tasks) is written in
   international English (UK): -ise/-isation, colour, behaviour, licence (noun), catalogue.
 

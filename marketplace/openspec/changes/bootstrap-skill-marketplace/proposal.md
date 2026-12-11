@@ -13,7 +13,9 @@ and get the same result.
 
 ## What Changes
 
-- Create a marketplace repository served by Git: a catalogue
+- Create a new marketplace repository of the instance's own, served by Git (never inside
+  the origin `rules` repository, which keeps only this reference specification and the
+  starter kit): a catalogue
   (`.claude-plugin/marketplace.json`) named `{MARKETPLACE}`, plugins under `plugins/<name>/`
   with their own manifest, skills, scripts and references, semantic versioning per plugin
   and mandatory validation with `claude plugin validate`.
@@ -52,7 +54,7 @@ and get the same result.
 
 ### New Capabilities
 
-- `marketplace-repository`: repository layout, catalogue, plugin manifests, semantic
+- `marketplace-repository`: a dedicated repository, its layout, catalogue, plugin manifests, semantic
   versioning per plugin, validation, installation and updates, ownership and review, and
   the optional generated catalogue page.
 - `cross-cutting-rules`: supported Python check, secret handling, conversation language,

@@ -1,6 +1,6 @@
 # Kit de arranque del *marketplace*
 
-*Última modificación: 27 de noviembre de 2026, 15:32 (CST)*
+*Última modificación: 11 de diciembre de 2026, 16:00 (CST)*
 
 Esqueleto copiable para levantar un *marketplace* de *plugins* de Claude Code desde cero. Las *specs* de [../openspec/](../openspec/) dicen **qué** debe cumplir el *marketplace*; este kit trae **con qué empezar**: un repositorio mínimo que ya pasa `claude plugin validate`, con un *plugin* de ejemplo, las plantillas y el CI.
 
@@ -31,7 +31,7 @@ kit/
 
 ## Cómo usarlo
 
-1. Copia el esqueleto al repositorio nuevo y el *change* de OpenSpec, como indica [../README.md](../README.md):
+1. Crea en tu forja un repositorio nuevo, propio del *marketplace*: nunca se arma dentro de `rules`, que solo es la referencia, ni en el repositorio de otra instancia. Desde la raíz de ese repositorio nuevo, copia el esqueleto y el *change* de OpenSpec, como indica [../README.md](../README.md):
 
    ```bash
    cp -R ~/rules/marketplace/kit/skeleton/. .

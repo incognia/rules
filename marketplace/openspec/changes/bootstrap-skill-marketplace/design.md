@@ -47,6 +47,11 @@ Claude Code constraints that every decision respects:
 
 **Non-Goals:**
 
+- Building a marketplace inside the `rules` repository: its `marketplace/` folder is a
+  reference (specs, change and kit) that each instance copies into a new repository of its
+  own. The reference instance `k1` was built that way: it already lives in a repository of
+  its own and keeps evolving there, and a new instance consults it as an example without
+  building anything inside it.
 - Porting every personal skill: mail, Kubernetes analysis, backups, asset naming,
   LaTeX and teaching stay personal (see «Skills not carried over»).
 - Defining an organisation's infrastructure: `provision` drives a control plane and
@@ -345,7 +350,9 @@ headers without reading the implementation. An instance verifies them first.
 
 For a new instance:
 
-1. Pick a release tag of <https://github.com/incognia/rules> and record it as `{ORIGIN_REF}`.
+1. Create a new, empty repository for the marketplace on `{GIT_HOST}`: every later step runs
+   there, never in the origin. Pick a release tag of <https://github.com/incognia/rules> and
+   record it as `{ORIGIN_REF}`.
    From that tag (all of `marketplace/` is MIT), copy `marketplace/kit/skeleton/` as the
    repository skeleton, the instance file and changelog header of the chosen modes from
    `marketplace/kit/templates/`, the CI of `{GIT_HOST}` from `marketplace/kit/ci/`, and
