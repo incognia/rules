@@ -175,15 +175,15 @@ A changelog skill SHALL only add lines inside today's block, with one exception:
 - **THEN** the skill discards the attempt and stops after three failed attempts
 
 ### Requirement: Bullets cover every group of their commit
-Before writing, a changelog skill SHALL read the full diff of every changed file and group its hunks by purpose, and each bullet SHALL describe every group of the commit that carries it. When one file mixes groups, the skill SHALL stop before writing and let the user choose between one bullet per group and splitting the commit.
+Before writing, a changelog skill SHALL read the full diff of every changed file and group its hunks by purpose, and each bullet SHALL describe every group of the commit that carries it. When one file mixes groups, the skill SHALL NOT stop or ask: it writes one bullet per group, each for its own atomic commit, and reports which hunks of the file go with each bullet, unless the arguments ask for another grouping.
 
 #### Scenario: Shared block plus fixes of its own
 - **WHEN** a file's diff carries a block synchronised from another repository plus fixes of its own
-- **THEN** the skill writes nothing, reports both groups with their hunks and the two options, and writes only after the user chooses
+- **THEN** the skill writes one bullet per group, each for its own commit, and reports which hunks of the file go with each bullet, without stopping to ask
 
 #### Scenario: Grouping given in advance
-- **WHEN** the caller's arguments already say how to group the changes
-- **THEN** the skill follows them without asking
+- **WHEN** the caller's arguments ask for another grouping, for example a single commit
+- **THEN** the skill follows them
 
 ### Requirement: Changelog bullets follow the commit plan
 When one run adds several bullets, they SHALL be ordered by the atomic commits that will carry them: the bullet of the last commit (the one that carries `CHANGELOG.md`) on top. The changelog skills SHALL NOT commit.
@@ -238,6 +238,10 @@ Each commit SHALL hold one logical change, staged with explicit paths, with a Co
 #### Scenario: Mixed changes
 - **WHEN** the working tree holds a fix and an unrelated documentation change
 - **THEN** they become two commits, and the changelog goes with the last one
+
+#### Scenario: One file split across commits
+- **WHEN** the changelog skill reports that a file carries hunks of several bullets
+- **THEN** `/git:commit` stages each group's hunks separately without an interactive mode, and the series stops entirely at its first failure, with nothing pushed
 
 #### Scenario: Repository documented in Spanish
 - **WHEN** a repository keeps its changelog, `README.md` and `AGENTS.md` in Spanish Mexican
