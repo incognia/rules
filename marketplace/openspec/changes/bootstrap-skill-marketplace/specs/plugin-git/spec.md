@@ -246,6 +246,39 @@ Each commit SHALL hold one logical change, staged with explicit paths, with a Co
 - **WHEN** a repository keeps its changelog, `README.md` and `AGENTS.md` in Spanish Mexican
 - **THEN** its commit messages are still in international English (UK)
 
+### Requirement: Per-session edit ledger
+Where the agent tool runs plugin hooks, the plugin SHALL keep for each session a private ledger of the files it changes, through file tools or shell commands: whether each file already had uncommitted changes when the session first touched it, and the content the session left. The hooks SHALL never block or break a tool, and old ledgers SHALL be deleted.
+
+#### Scenario: Edits through a shell command
+- **WHEN** the session changes a file with a shell command instead of a file tool
+- **THEN** the ledger records the file by what changed while the command ran
+
+### Requirement: Foreign lines never reach a commit
+Before every commit, `/git:commit` SHALL check the index against the session's edit ledger and SHALL NOT commit while a staged hunk is foreign: the session never changed the file, the hunk overlaps changes the file already had when the session first touched it, or it carries a change someone else made after the session. A file SHALL be accepted as staged only at the user's explicit request.
+
+#### Scenario: Another session's lines in a staged file
+- **WHEN** a staged file carries a hunk that another session wrote before or after this one
+- **THEN** `/git:commit` reports the file and the hunk and commits nothing until only this session's hunks are staged or the other writer commits theirs
+
+#### Scenario: A file the session never touched
+- **WHEN** the index holds a file that this session never changed
+- **THEN** the commit stops, and the file is unstaged unless the user explicitly asks to keep it
+
+#### Scenario: No ledger
+- **WHEN** the agent tool does not run plugin hooks, or they were not loaded in the session
+- **THEN** the skill says the check is unavailable and reviews `git diff --cached` file by file before committing
+
+### Requirement: Optional orchestrator approval
+A repository MAY declare in its agent instructions a commit gate that names an orchestrator session. In such a repository, `/git:commit` SHALL send that session, before each commit, the repository, the staged files and the result of the foreign lines check, and SHALL commit and push only after a green answer, one commit per green, reporting the resulting hash; a wait, a red or no answer SHALL mean no commit and no push. A repository without the declaration SHALL see no change.
+
+#### Scenario: Gated repository
+- **WHEN** the repository's `AGENTS.md` declares a commit gate and the foreign lines check passes
+- **THEN** the session asks the orchestrator, ends its turn, and commits only after the green light, sending back the hash
+
+#### Scenario: Repository without a gate
+- **WHEN** the repository declares no commit gate
+- **THEN** `/git:commit` commits as before, without asking any other session
+
 ### Requirement: One message file per session
 `/git:commit` SHALL write each message to `<tmp>/<tool>-<session-id>-commit.txt` for the active agent session (Claude Code, Codex, Copilot CLI or Antigravity), the path the trailer helper prints with `--message-file`; outside an agent session it SHALL use a new `mktemp` file. It SHALL never use a fixed shared file and SHALL delete its file after pushing.
 
