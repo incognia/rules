@@ -38,4 +38,4 @@ rules:
     - Record every parameter with its meaning and the value of the reference instance
     - Trace each skill to its origin in the rules repository, or mark it as new
   tasks:
-    - Group tasks by plugin, in the order a new instance builds them: parameters, repository, shared rules, git, the other plugins, CI and verification
+    - "Group tasks by plugin, in the order a new instance builds them: parameters, repository, shared rules, git, the other plugins, CI and verification"
