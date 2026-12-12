@@ -269,20 +269,28 @@ Before every commit, `/git:commit` SHALL check the index against the session's e
 - **WHEN** the session stages only part of one contiguous change it wrote, leaving the rest for a later commit
 - **THEN** the check accepts the staged part as the session's own
 
-#### Scenario: A file the session never touched
-- **WHEN** the index holds a file that this session never changed
-- **THEN** the commit stops, and the file is unstaged unless the user explicitly asks to keep it
+#### Scenario: A foreign file in the planned commit
+- **WHEN** a file of the planned commit, or one the user named, carries lines this session did not write
+- **THEN** the skill stops and asks the user, without changing the index or dropping the file from the commit on its own
+
+#### Scenario: A foreign file outside the plan
+- **WHEN** the index holds a file this session never changed and its plan never included
+- **THEN** the skill unstages it, commits the planned files and reports the file it left out
 
 #### Scenario: No ledger
 - **WHEN** the agent tool does not run plugin hooks, or they were not loaded in the session
 - **THEN** the skill says the check is unavailable and reviews `git diff --cached` file by file before committing
 
 ### Requirement: Optional orchestrator approval
-A repository MAY declare in its agent instructions a commit gate that names an orchestrator session. In such a repository, `/git:commit` SHALL send that session, before each commit, the repository, the staged files and the result of the foreign lines check, and SHALL commit and push only after a green answer, one commit per green, reporting the resulting hash; a wait, a red or no answer SHALL mean no commit and no push. A repository without the declaration SHALL see no change.
+A repository MAY declare in its agent instructions a commit gate that lists orchestrator sessions. Before each commit, `/git:commit` SHALL send the repository, the staged files and the foreign lines result to the first listed orchestrator it can message, the one on its machine, and SHALL commit and push only after a green answer, one commit per green, reporting the hash; a wait, a red or no answer SHALL mean no commit. A repository without the declaration SHALL see no change.
 
 #### Scenario: Gated repository
 - **WHEN** the repository's `AGENTS.md` declares a commit gate and the foreign lines check passes
 - **THEN** the session asks the orchestrator, ends its turn, and commits only after the green light, sending back the hash
+
+#### Scenario: Orchestrator on another machine
+- **WHEN** none of the listed orchestrators can be messaged from the session's machine
+- **THEN** the session stops and asks the user to relay the request, never asks a session that is not listed, and commits nothing without a green
 
 #### Scenario: Repository without a gate
 - **WHEN** the repository declares no commit gate
