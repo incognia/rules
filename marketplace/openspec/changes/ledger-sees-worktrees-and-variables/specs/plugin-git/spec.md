@@ -15,6 +15,10 @@ Where the agent tool runs plugin hooks, the plugin SHALL keep for each session a
 - **WHEN** a shell command of the session creates a linked worktree and a later command changes files in it, even from outside it
 - **THEN** the ledger records those files as the session's own
 
+#### Scenario: Worktree created and written by one command
+- **WHEN** a single shell command creates a linked worktree and changes files in it
+- **THEN** the ledger records those files as the session's own
+
 #### Scenario: Path kept in a variable
 - **WHEN** a shell command assigns a path to a variable and changes files through that variable
 - **THEN** the ledger records those files as the session's own; a value computed by a command substitution is not guessed
