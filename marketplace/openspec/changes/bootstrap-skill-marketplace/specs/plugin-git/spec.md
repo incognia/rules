@@ -253,12 +253,20 @@ Where the agent tool runs plugin hooks, the plugin SHALL keep for each session a
 - **WHEN** the session changes a file with a shell command instead of a file tool
 - **THEN** the ledger records the file by what changed while the command ran
 
+#### Scenario: Shell command naming another repository
+- **WHEN** a shell command run from one repository changes files in another repository whose path it names
+- **THEN** the ledger records those files as the session's own
+
 ### Requirement: Foreign lines never reach a commit
 Before every commit, `/git:commit` SHALL check the index against the session's edit ledger and SHALL NOT commit while a staged hunk is foreign: the session never changed the file, the hunk overlaps changes the file already had when the session first touched it, or it carries a change someone else made after the session. A file SHALL be accepted as staged only at the user's explicit request.
 
 #### Scenario: Another session's lines in a staged file
 - **WHEN** a staged file carries a hunk that another session wrote before or after this one
 - **THEN** `/git:commit` reports the file and the hunk and commits nothing until only this session's hunks are staged or the other writer commits theirs
+
+#### Scenario: Part of the session's own change
+- **WHEN** the session stages only part of one contiguous change it wrote, leaving the rest for a later commit
+- **THEN** the check accepts the staged part as the session's own
 
 #### Scenario: A file the session never touched
 - **WHEN** the index holds a file that this session never changed
@@ -278,6 +286,17 @@ A repository MAY declare in its agent instructions a commit gate that names an o
 #### Scenario: Repository without a gate
 - **WHEN** the repository declares no commit gate
 - **THEN** `/git:commit` commits as before, without asking any other session
+
+### Requirement: Old plugin copies are flagged
+Every entry script of the plugin SHALL warn once on stderr, without stopping, when it runs from a cached copy that is not the install path the agent tool records, and stay silent when that record is missing. Skills SHALL call scripts only through the paths loaded in the current turn, never through a path remembered from an earlier turn or a summary.
+
+#### Scenario: Session still on an old version
+- **WHEN** a session that has not reloaded its plugins runs a script of the previous version
+- **THEN** the script works and warns that another version is installed, and the skill asks the user to reload the plugins
+
+#### Scenario: Remembered path after a reload
+- **WHEN** the model calls a script through a versioned path it remembers from before the update
+- **THEN** the old copy warns that it is not the installed one
 
 ### Requirement: One message file per session
 `/git:commit` SHALL write each message to `<tmp>/<tool>-<session-id>-commit.txt` for the active agent session (Claude Code, Codex, Copilot CLI or Antigravity), the path the trailer helper prints with `--message-file`; outside an agent session it SHALL use a new `mktemp` file. It SHALL never use a fixed shared file and SHALL delete its file after pushing.
