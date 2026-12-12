@@ -1,6 +1,6 @@
 # *Marketplace* de *plugins* para Claude Code: especificación genérica
 
-*Última modificación: 12 de diciembre de 2026, 17:13 (CST)*
+*Última modificación: 12 de diciembre de 2026, 17:32 (CST)*
 
 Proyecto de OpenSpec que especifica cómo construir **desde cero** un *marketplace* de *plugins* y *skills* de Claude Code para cualquier organización o proyecto. Nace de llevar a *plugins* reutilizables las *skills* personales de este repositorio (`.agents/skills/`, `cot/` y `rulesets/`) y toma como referencia de resultado el *marketplace* `k1`, que es solo un ejemplo de instancia, no un requisito.
 
@@ -34,6 +34,7 @@ marketplace/
         │   ├── design.md                  # decisiones, parámetros y origen de cada skill
         │   ├── tasks.md                   # tareas por plugin, en orden de construcción
         │   └── specs/<capacidad>/spec.md  # deltas ADDED, una por capacidad
+        ├── ledger-sees-worktrees-and-variables/  # change propuesto: el registro de ediciones ve worktrees y variables
         ├── support-cluster-nodes-in-provision/  # change propuesto: nodos de clúster en el plugin provision
         └── archive/
 ```
@@ -161,7 +162,7 @@ Una sola verificación cubre todo: `openspec validate --all --strict`, que las *
 bash scripts/check-marketplace.sh
 ```
 
-Un cambio nuevo a las *specs* entra como un *change* aparte en `openspec/changes/`, propuesto y sin archivar mientras una instancia lo construye y lo prueba. Hoy hay uno: `support-cluster-nodes-in-provision`, para que el *plugin* `provision` trabaje con los nodos de un clúster compartido además de *hosts* independientes. Cuando esté probado, sus requisitos se pasan al delta de `bootstrap-skill-marketplace` y a la *spec* principal en el mismo *commit*, y ese *change* se archiva; mientras tanto, la *spec* principal no cambia.
+Un cambio nuevo a las *specs* entra como un *change* aparte en `openspec/changes/`, propuesto y sin archivar mientras una instancia lo construye y lo prueba. Hoy hay dos: `support-cluster-nodes-in-provision`, para que el *plugin* `provision` trabaje con los nodos de un clúster compartido además de *hosts* independientes; y `ledger-sees-worktrees-and-variables`, para que el registro de ediciones del *plugin* `git` reconozca como propio el trabajo de la sesión en un *worktree* o a través de una ruta guardada en una variable, y distinga un archivo ajeno de uno que ningún registro vio. Cuando uno esté probado, sus requisitos se pasan al delta de `bootstrap-skill-marketplace` y a la *spec* principal en el mismo *commit*, y ese *change* se archiva; mientras tanto, la *spec* principal no cambia.
 
 OpenSpec escribe requisitos y escenarios sin línea en blanco después del encabezado, así que `openspec/.markdownlint.yaml` hereda la configuración del repositorio y solo desactiva MD022 y MD032 en esa carpeta.
 
