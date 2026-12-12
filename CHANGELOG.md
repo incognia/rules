@@ -3,6 +3,11 @@
 **Nota:** Todas las fechas están en zona horaria CST de Ciudad de México (UTC-6).
 
 <!-- markdownlint-disable MD013 MD024 MD022 MD032 -->
+## [2026-12-12] - Proponer los nodos de un clúster en `provision` y corregir las reglas de *tasks* de OpenSpec
+
+- docs: agregar el *change* `support-cluster-nodes-in-provision` (`marketplace/openspec/changes/support-cluster-nodes-in-provision/`: `.openspec.yaml`, `proposal.md`, `tasks.md` y el delta `specs/plugin-provision/spec.md`, con cinco requisitos modificados y uno agregado) para que el *plugin* `provision` trabaje con los nodos de un clúster compartido además de *hosts* independientes; agregar a la tabla de parámetros de `design.md` del *change* `bootstrap-skill-marketplace` `{GUEST_ID_PATTERN}` (nuevo) y la ampliación de `{HYPERVISOR}`, y en `marketplace/README.md` el *change* en el árbol, el párrafo de «Mantenimiento» que explica que queda propuesto y sin archivar hasta que una instancia lo pruebe y la fecha de «Última modificación»; la *spec* principal no cambia
+- fix: entrecomillar en `marketplace/openspec/config.yaml` la primera regla de `rules.tasks`, porque el «: » de su texto la convertía en un mapa de YAML y OpenSpec ignoraba las reglas de *tasks*
+
 ## [2026-12-11] - Armar cada *marketplace* en su propio repositorio y ampliar la plantilla de instancia
 
 - docs: ajustar en la capacidad `plugin-git` del *change* `bootstrap-skill-marketplace` y de las *specs* canónicas (`marketplace/openspec/changes/bootstrap-skill-marketplace/specs/plugin-git/spec.md` y `marketplace/openspec/specs/plugin-git/spec.md`) el requisito «Foreign lines never reach a commit», cuyo escenario «A file the session never touched» se divide en «A foreign file in the planned commit» (`/git:commit` pregunta al usuario antes de sacar del índice un archivo con líneas ajenas que forma parte del *commit* planeado) y «A foreign file outside the plan» (solo retira por su cuenta el que quedó fuera del plan), y el requisito «Optional orchestrator approval», cuyo *commit gate* acepta una lista de sesiones orquestadoras, usa la primera a la que puede escribir desde su máquina y, con el escenario «Orchestrator on another machine», se detiene y pide al usuario relevar la solicitud si ninguna está al alcance; el conteo de requisitos de `plugin-git` no cambia (43), todo tomado del *plugin* git 0.9.2 de la instancia de referencia
