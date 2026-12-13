@@ -5,7 +5,7 @@
 - [x] 1.1 Watch every worktree of each repository a shell command may change
 - [x] 1.2 Register a worktree, and its repository, as soon as a shell command creates it
 - [x] 1.3 Resolve variables assigned in the same command, and the home directory, before looking up the command's paths; leave command substitutions alone
-- [ ] 1.4 Record a file written by the same shell command that creates its worktree
+- [x] 1.4 Record a file written by the same shell command that creates its worktree
 
 ## 2. Check
 
