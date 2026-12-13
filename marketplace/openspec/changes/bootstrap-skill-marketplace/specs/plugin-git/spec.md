@@ -247,7 +247,7 @@ Each commit SHALL hold one logical change, staged with explicit paths, with a Co
 - **THEN** its commit messages are still in international English (UK)
 
 ### Requirement: Per-session edit ledger
-Where the agent tool runs plugin hooks, the plugin SHALL keep for each session a private ledger of the files it changes, through file tools or shell commands: whether each file already had uncommitted changes when the session first touched it, and the content the session left. It SHALL watch every worktree of a watched repository. The hooks SHALL never block or break a tool, and old ledgers SHALL be deleted.
+Where the agent tool runs plugin hooks, the plugin SHALL keep for each session a private ledger of the files it changes, through file tools or shell commands: whether each file already had uncommitted changes when the session first touched it, and the content the session left. The hooks SHALL never block or break a tool, and old ledgers SHALL be deleted.
 
 #### Scenario: Edits through a shell command
 - **WHEN** the session changes a file with a shell command instead of a file tool
@@ -257,20 +257,8 @@ Where the agent tool runs plugin hooks, the plugin SHALL keep for each session a
 - **WHEN** a shell command run from one repository changes files in another repository whose path it names
 - **THEN** the ledger records those files as the session's own
 
-#### Scenario: Worktree created by the session
-- **WHEN** a shell command of the session creates a linked worktree and a later command changes files in it, even from outside it
-- **THEN** the ledger records those files as the session's own
-
-#### Scenario: Worktree created and written by one command
-- **WHEN** a single shell command creates a linked worktree and changes files in it
-- **THEN** the ledger records those files as the session's own
-
-#### Scenario: Path kept in a variable
-- **WHEN** a shell command assigns a path to a variable and changes files through that variable
-- **THEN** the ledger records those files as the session's own; a value computed by a command substitution is not guessed
-
 ### Requirement: Foreign lines never reach a commit
-Before every commit, `/git:commit` SHALL check the index against the session's edit ledger and SHALL NOT commit while a staged hunk is foreign: another session's ledger holds a file this session never changed, the hunk overlaps changes the file already had when the session first touched it, or it carries a change someone else made after the session. A file SHALL be accepted as staged only at the user's explicit request.
+Before every commit, `/git:commit` SHALL check the index against the session's edit ledger and SHALL NOT commit while a staged hunk is foreign: the session never changed the file, the hunk overlaps changes the file already had when the session first touched it, or it carries a change someone else made after the session. A file SHALL be accepted as staged only at the user's explicit request.
 
 #### Scenario: Another session's lines in a staged file
 - **WHEN** a staged file carries a hunk that another session wrote before or after this one
@@ -291,10 +279,6 @@ Before every commit, `/git:commit` SHALL check the index against the session's e
 #### Scenario: No ledger
 - **WHEN** the agent tool does not run plugin hooks, or they were not loaded in the session
 - **THEN** the skill says the check is unavailable and reviews `git diff --cached` file by file before committing
-
-#### Scenario: File no ledger ever saw
-- **WHEN** a staged file of the plan is held by no ledger, this session's or another's
-- **THEN** the check reports it as untracked by any ledger, with its own label and exit code and its likely cause, and the skill commits nothing until the user confirms it is this session's work
 
 ### Requirement: Optional orchestrator approval
 A repository MAY declare in its agent instructions a commit gate that lists orchestrator sessions. Before each commit, `/git:commit` SHALL send the repository, the staged files and the foreign lines result to the first listed orchestrator it can message, the one on its machine, and SHALL commit and push only after a green answer, one commit per green, reporting the hash; a wait, a red or no answer SHALL mean no commit. A repository without the declaration SHALL see no change.
