@@ -1,6 +1,6 @@
 # *Marketplace* de *plugins* para Claude Code: especificación genérica
 
-*Última modificación: 12 de diciembre de 2026, 18:24 (CST)*
+*Última modificación: 12 de diciembre de 2026, 18:42 (CST)*
 
 Proyecto de OpenSpec que especifica cómo construir **desde cero** un *marketplace* de *plugins* y *skills* de Claude Code para cualquier organización o proyecto. Nace de llevar a *plugins* reutilizables las *skills* personales de este repositorio (`.agents/skills/`, `cot/` y `rulesets/`) y toma como referencia de resultado el *marketplace* `k1`, que es solo un ejemplo de instancia, no un requisito.
 
@@ -35,9 +35,9 @@ marketplace/
         │   ├── tasks.md                   # tareas por plugin, en orden de construcción
         │   └── specs/<capacidad>/spec.md  # deltas ADDED, una por capacidad
         ├── define-git-plugin-stable-release/  # change propuesto: criterios para publicar la 1.0.0 del plugin git
-        ├── ledger-sees-worktrees-and-variables/  # change propuesto: el registro de ediciones ve worktrees y variables
         ├── support-cluster-nodes-in-provision/  # change propuesto: nodos de clúster en el plugin provision
-        └── archive/
+        └── archive/                             # changes ya integrados a las specs principales
+            └── 2026-12-12-ledger-sees-worktrees-and-variables/
 ```
 
 Las *specs*, el *proposal*, el *design* y las *tasks* están en inglés internacional (UK), como el código y los *commits*; este README sigue la regla del repositorio y va en español mexicano.
@@ -163,7 +163,7 @@ Una sola verificación cubre todo: `openspec validate --all --strict`, que las *
 bash scripts/check-marketplace.sh
 ```
 
-Un cambio nuevo a las *specs* entra como un *change* aparte en `openspec/changes/`, propuesto y sin archivar mientras una instancia lo construye y lo prueba. Hoy hay tres: `support-cluster-nodes-in-provision`, para que el *plugin* `provision` trabaje con los nodos de un clúster compartido además de *hosts* independientes; y `ledger-sees-worktrees-and-variables`, para que el registro de ediciones del *plugin* `git` reconozca como propio el trabajo de la sesión en un *worktree* o a través de una ruta guardada en una variable, y distinga un archivo ajeno de uno que ningún registro vio. El tercero, `define-git-plugin-stable-release`, fija los criterios para publicar la versión 1.0.0 del *plugin* `git` (interfaz documentada de los *scripts*, pruebas, ensayos de punta a punta y política de obsolescencia) y se integra cuando una instancia publique esa versión. Cuando uno esté probado, sus requisitos se pasan al delta de `bootstrap-skill-marketplace` y a la *spec* principal en el mismo *commit*, y ese *change* se archiva; mientras tanto, la *spec* principal no cambia.
+Un cambio nuevo a las *specs* entra como un *change* aparte en `openspec/changes/`, propuesto y sin archivar mientras una instancia lo construye y lo prueba. Hoy hay dos: `support-cluster-nodes-in-provision`, para que el *plugin* `provision` trabaje con los nodos de un clúster compartido además de *hosts* independientes; y `define-git-plugin-stable-release`, que fija los criterios para publicar la versión 1.0.0 del *plugin* `git` (interfaz documentada de los *scripts*, pruebas, ensayos de punta a punta y política de obsolescencia) y se integra cuando una instancia publique esa versión. Cuando uno esté probado, sus requisitos se pasan al delta de `bootstrap-skill-marketplace` y a la *spec* principal en el mismo *commit*, y ese *change* se archiva en `openspec/changes/archive/`; mientras tanto, la *spec* principal no cambia. El primero que completó ese ciclo es `ledger-sees-worktrees-and-variables`, archivado el 12 de diciembre de 2026: el registro de ediciones del *plugin* `git` reconoce como propio el trabajo de la sesión en un *worktree* o a través de una ruta guardada en una variable, y distingue un archivo ajeno de uno que ningún registro vio.
 
 OpenSpec escribe requisitos y escenarios sin línea en blanco después del encabezado, así que `openspec/.markdownlint.yaml` hereda la configuración del repositorio y solo desactiva MD022 y MD032 en esa carpeta.
 

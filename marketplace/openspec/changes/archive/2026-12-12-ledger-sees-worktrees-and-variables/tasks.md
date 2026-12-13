@@ -17,4 +17,4 @@
 
 - [x] 3.1 Tests that reproduce the three cases: a worktree edited from outside it, a path in a variable, and an edit made before the hooks were loaded
 - [x] 3.2 Update the plugin README and version
-- [ ] 3.3 Once proven in an instance, fold these requirements into the `bootstrap-skill-marketplace` delta and the main `plugin-git` spec of the origin, and archive this change
+- [x] 3.3 Once proven in an instance, fold these requirements into the `bootstrap-skill-marketplace` delta and the main `plugin-git` spec of the origin, and archive this change
