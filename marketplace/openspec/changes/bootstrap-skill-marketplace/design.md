@@ -99,8 +99,8 @@ Every placeholder in the specs is one of these. An instance records its values i
 | `{SECURITY_CHANNEL}` | Private chat channel for scan reports (`security`) | a private Slack channel |
 | `{SCAN_CI_PROJECT}` | Central CI project that runs scans (`security`) | a DevSecOps project with its own runner |
 | `{CONTROL_PLANE}` | Host that provisions machines and holds infrastructure tokens (`provision`) | a container on the internal network |
-| `{HYPERVISOR}` | Virtualisation platform the control plane drives (`provision`), as standalone hosts or, once the change `support-cluster-nodes-in-provision` lands, as one cluster | Proxmox VE, standalone hosts |
-| `{GUEST_ID_PATTERN}` | How a guest id is built from the octet (`provision`; proposed in `support-cluster-nodes-in-provision`) | the octet itself |
+| `{HYPERVISOR}` | Virtualisation platform the control plane drives (`provision`), as standalone hosts or as one cluster | Proxmox VE, one cluster shared with other teams |
+| `{GUEST_ID_PATTERN}` | How a guest id is built from the octet (`provision`) | a reserved series prefix followed by the octet in three digits |
 
 ## Decisions
 

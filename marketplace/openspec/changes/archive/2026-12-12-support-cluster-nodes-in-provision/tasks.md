@@ -21,6 +21,6 @@
 
 ## 4. Verification
 
-- [ ] 4.1 Scan and plan a machine on a node other than the template node; the plan creates one machine and changes nothing else
+- [x] 4.1 Scan and plan a machine on a node other than the template node; the plan creates one machine and changes nothing else
 - [x] 4.2 Update the plugin README and version
-- [ ] 4.3 Once proven in an instance, fold these requirements into the `bootstrap-skill-marketplace` delta and the main `plugin-provision` spec of the origin, and archive this change
+- [x] 4.3 Once proven in an instance, fold these requirements into the `bootstrap-skill-marketplace` delta and the main `plugin-provision` spec of the origin, and archive this change
