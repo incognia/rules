@@ -1,6 +1,6 @@
 # *Marketplace* de *plugins* para Claude Code: especificación genérica
 
-*Última modificación: 12 de diciembre de 2026, 19:06 (CST)*
+*Última modificación: 12 de diciembre de 2026, 19:10 (CST)*
 
 Proyecto de OpenSpec que especifica cómo construir **desde cero** un *marketplace* de *plugins* y *skills* de Claude Code para cualquier organización o proyecto. Nace de llevar a *plugins* reutilizables las *skills* personales de este repositorio (`.agents/skills/`, `cot/` y `rulesets/`) y toma como referencia de resultado el *marketplace* `k1`, que es solo un ejemplo de instancia, no un requisito.
 
@@ -34,6 +34,7 @@ marketplace/
         │   ├── design.md                  # decisiones, parámetros y origen de cada skill
         │   ├── tasks.md                   # tareas por plugin, en orden de construcción
         │   └── specs/<capacidad>/spec.md  # deltas ADDED, una por capacidad
+        ├── add-ephemeral-range-to-provision/  # change propuesto: rango efímero para máquinas de prueba en provision
         ├── block-secrets-before-push/  # change propuesto: el plugin git bloquea secretos antes del push
         ├── define-git-plugin-stable-release/  # change propuesto: criterios para publicar la 1.0.0 del plugin git
         └── archive/                             # changes ya integrados a las specs principales
@@ -164,7 +165,7 @@ Una sola verificación cubre todo: `openspec validate --all --strict`, que las *
 bash scripts/check-marketplace.sh
 ```
 
-Un cambio nuevo a las *specs* entra como un *change* aparte en `openspec/changes/`, propuesto y sin archivar mientras una instancia lo construye y lo prueba. Hoy hay dos: `block-secrets-before-push`, con el que el *plugin* `git` escanea con gitleaks lo que va al *commit* y al *push* y bloquea un secreto antes de que salga de la máquina, con excepciones solo firmadas y vigentes; y `define-git-plugin-stable-release`, que fija los criterios para publicar la versión 1.0.0 del *plugin* `git` (interfaz documentada de los *scripts*, pruebas, ensayos de punta a punta y política de obsolescencia) y se integra cuando una instancia publique esa versión. Cuando un *change* está probado, sus requisitos se pasan al delta de `bootstrap-skill-marketplace` y a la *spec* principal en el mismo *commit*, y ese *change* se archiva en `openspec/changes/archive/`; mientras tanto, la *spec* principal no cambia. Dos ya completaron ese ciclo, ambos archivados el 12 de diciembre de 2026: `ledger-sees-worktrees-and-variables`, con el que el registro de ediciones del *plugin* `git` reconoce como propio el trabajo de la sesión en un *worktree* o a través de una ruta guardada en una variable, y distingue un archivo ajeno de uno que ningún registro vio; y `support-cluster-nodes-in-provision`, con el que el *plugin* `provision` trabaja con los nodos de un clúster compartido además de *hosts* independientes.
+Un cambio nuevo a las *specs* entra como un *change* aparte en `openspec/changes/`, propuesto y sin archivar mientras una instancia lo construye y lo prueba. Hoy hay tres: `add-ephemeral-range-to-provision`, con el que el *plugin* `provision` acepta un rango opcional de direcciones para máquinas de prueba desechables de cualquier tipo, las ofrece al final sin preseleccionarlas y avisa cómo destruirlas; `block-secrets-before-push`, con el que el *plugin* `git` escanea con gitleaks lo que va al *commit* y al *push* y bloquea un secreto antes de que salga de la máquina, con excepciones solo firmadas y vigentes; y `define-git-plugin-stable-release`, que fija los criterios para publicar la versión 1.0.0 del *plugin* `git` (interfaz documentada de los *scripts*, pruebas, ensayos de punta a punta y política de obsolescencia) y se integra cuando una instancia publique esa versión. Cuando un *change* está probado, sus requisitos se pasan al delta de `bootstrap-skill-marketplace` y a la *spec* principal en el mismo *commit*, y ese *change* se archiva en `openspec/changes/archive/`; mientras tanto, la *spec* principal no cambia. Dos ya completaron ese ciclo, ambos archivados el 12 de diciembre de 2026: `ledger-sees-worktrees-and-variables`, con el que el registro de ediciones del *plugin* `git` reconoce como propio el trabajo de la sesión en un *worktree* o a través de una ruta guardada en una variable, y distingue un archivo ajeno de uno que ningún registro vio; y `support-cluster-nodes-in-provision`, con el que el *plugin* `provision` trabaja con los nodos de un clúster compartido además de *hosts* independientes.
 
 OpenSpec escribe requisitos y escenarios sin línea en blanco después del encabezado, así que `openspec/.markdownlint.yaml` hereda la configuración del repositorio y solo desactiva MD022 y MD032 en esa carpeta.
 
