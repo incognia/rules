@@ -101,6 +101,10 @@ Every placeholder in the specs is one of these. An instance records its values i
 | `{CONTROL_PLANE}` | Host that provisions machines and holds infrastructure tokens (`provision`) | a container on the internal network |
 | `{HYPERVISOR}` | Virtualisation platform the control plane drives (`provision`), as standalone hosts or as one cluster | Proxmox VE, one cluster shared with other teams |
 | `{GUEST_ID_PATTERN}` | How a guest id is built from the octet (`provision`) | a reserved series prefix followed by the octet in three digits |
+| `{GITLEAKS_VERSION}` | Exact gitleaks version of local scans and CI (`git`; proposed in `block-secrets-before-push`) | the version its security canon pins |
+| `{GITLEAKS_IMAGE}` | Gitleaks image pinned by digest, at that version (`git`; proposed in `block-secrets-before-push`) | the image its security canon pins |
+| `{SECRET_EXCEPTIONS}` | Where signed secret exceptions live and how a repository's ignore file is generated from them (`git`; proposed in `block-secrets-before-push`) | its security canon repository |
+| `{EXCEPTIONS_TZ}` | Time zone whose day ends an exception's expiry date, as a POSIX `TZ` string (`git`; proposed in `block-secrets-before-push`) | `CST6` |
 
 ## Decisions
 
