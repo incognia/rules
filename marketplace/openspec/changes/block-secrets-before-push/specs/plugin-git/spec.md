@@ -61,7 +61,7 @@ Where the agent tool runs plugin hooks, a shell command of the session that push
 - **THEN** the hook runs the new version without being installed again
 
 ### Requirement: Exclusions only from signed exceptions
-A false positive SHALL be excluded only through the repository's gitleaks ignore file generated from `{SECRET_EXCEPTIONS}`, never edited by hand. A group of exclusions SHALL stop applying after the end of its expiry day in `{EXCEPTIONS_TZ}`, and the scan SHALL report it. An exclusion recorded for a commit SHALL also match the same file, rule and line in staged changes.
+A false positive SHALL be excluded only through the repository's gitleaks ignore file generated from `{SECRET_EXCEPTIONS}`, never edited by hand. Each exception SHALL carry its expiry in a fixed marker, never in free text, and SHALL stop applying after the end of that day in `{EXCEPTIONS_TZ}`; the scan SHALL report it. A short fingerprint (file, rule, line) SHALL match staged changes and the history; a long one (commit, file, rule, line) SHALL match only that commit.
 
 #### Scenario: Signed exception
 - **WHEN** a staged finding matches an unexpired exclusion of the generated ignore file
@@ -70,6 +70,14 @@ A false positive SHALL be excluded only through the repository's gitleaks ignore
 #### Scenario: Expired exception
 - **WHEN** the matching exclusion's expiry day has ended in `{EXCEPTIONS_TZ}`
 - **THEN** the finding blocks the commit and the scan names the expired exception
+
+#### Scenario: Long fingerprint on a staged finding
+- **WHEN** the only exclusion for a staged finding carries a commit in its fingerprint
+- **THEN** it does not apply, because the staged change has no commit yet, and the finding blocks
+
+#### Scenario: Expiry without its marker
+- **WHEN** an exception of the ignore file has no expiry marker, or gives the date only in free text
+- **THEN** it does not apply and the scan names it
 
 #### Scenario: Instance without a source of exceptions
 - **WHEN** the instance defines no `{SECRET_EXCEPTIONS}`

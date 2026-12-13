@@ -4,7 +4,7 @@
 
 - [ ] 1.1 Pin `{GITLEAKS_VERSION}` and `{GITLEAKS_IMAGE}` in a plugin data file
 - [ ] 1.2 Run gitleaks from the binary when its version matches, otherwise from the image with `{ENV_PREFIX}CONTAINER_ENGINE` (Podman by default, Docker as the alternative), and fail closed with install instructions when neither is available
-- [ ] 1.3 Build the exclusions from the repository's ignore file: drop expired groups (end of the day in `{EXCEPTIONS_TZ}`) and report them, ignore inline `gitleaks:allow`, and let an exclusion recorded for a commit also match the same file, rule and line when staged
+- [ ] 1.3 Build the exclusions from the repository's ignore file: read each exception's expiry from its fixed marker, drop and report the expired ones (end of the day in `{EXCEPTIONS_TZ}`) and those without a marker, ignore inline `gitleaks:allow`, match a short fingerprint (file, rule, line) against staged changes and the history, and a long one (commit, file, rule, line) only against that commit
 
 ## 2. git plugin: commit check
 
