@@ -85,7 +85,7 @@ Every placeholder in the specs is one of these. An instance records its values i
 | `{FORMAT_MODE}` | Format gate: `multinational` (UTC dates, changelogs in international English, UK) or `regional` (dates in `{LOCAL_TZ}`, changelogs in `{REGION_LANGUAGE}`) | `multinational` (teams in two countries, one with daylight saving) |
 | `{LOCAL_TZ}` | Time zone of the region as a full POSIX `TZ` string (offset, plus daylight-saving rules where the region has them), never an IANA name | `CST6` (Mexico City, UTC−6, no daylight saving since 2022); D12 shows a region with daylight saving |
 | `{REGION_LANGUAGE}` | Language of changelogs and release notes in `regional` mode | Spanish Mexican (only for repositories kept with `/git:changelogger`) |
-| `{LICENCES}` / `{LICENCE_HOLDER}` | Licences allowed for `{ORG}`'s repositories, as SPDX identifiers, the first one the default and the marketplace's own (`corporate`: exactly one; `personal`: one or more, chosen per repository); copyright holder (the company's legal name, or the person) | `MIT` / Example Organisation Ltd; a `personal` instance like the origin: `MIT`, `GPL-3.0-or-later` / the person |
+| `{LICENCES}` / `{LICENCE_HOLDER}` | Licences allowed for `{ORG}`'s repositories, as SPDX identifiers, the first one the default and the marketplace's own (`corporate`: exactly one; `personal`: one or more, chosen per repository); copyright holder (the company's legal name, or the person) | `MIT` / Example Organisation Ltd; a `personal` instance like the origin: `GPL-3.0-or-later`, `MIT` / the person |
 | `{ORIGIN_REF}` | Tag of the public `rules` repository the instance starts from, recorded in its own copy of this design | a release tag, `vX.Y.Z` |
 | `{LICENCE_FOOTER_LANGUAGE}` | Default language of the README licence footer | Spanish |
 | `{CONFIG_DIR}` | Per-user configuration folder (profile, credentials) | `~/.config/example/` |
@@ -242,7 +242,7 @@ plugin ships it in the same data file.
 | `{ORG}` | The company | The person |
 | Profile | Name, forge user, corporate email, SSH key, language and `{COMPANY_FIELDS}` (team, role, job title, email signature) | Name, forge user, email, SSH key, language |
 | Email | Only `{EMAIL_DOMAINS}`, personal addresses refused | Any address the person owns; no allow-list |
-| Licence | Exactly one in `{LICENCES}` (e.g. MIT), applied without asking; holder `{LICENCE_HOLDER}` | One or more in `{LICENCES}` (e.g. MIT and GPLv3): the repository's own if allowed, otherwise asked per repository; holder the person |
+| Licence | Exactly one in `{LICENCES}` (e.g. MIT), applied without asking; holder `{LICENCE_HOLDER}` | One or more in `{LICENCES}` (e.g. GPLv3 by default, and MIT): the repository's own if allowed, otherwise asked per repository; holder the person |
 | README licence footer | Author, job title and company | Author only |
 | Signed outward content (wiki comments, reports, emails) | Name, job title, role, company and the email signature | Name only |
 | Ownership and review | `{TEAMS}`, reviews across teams, `CODEOWNERS` | One owner; no team rules |

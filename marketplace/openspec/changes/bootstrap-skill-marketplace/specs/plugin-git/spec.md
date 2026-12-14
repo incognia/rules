@@ -436,8 +436,8 @@ In a `corporate` instance, `{LICENCES}` SHALL hold exactly one licence, which th
 - **THEN** it applies MIT without asking which licence to use
 
 #### Scenario: New personal repository
-- **WHEN** a personal instance allows `MIT` and `GPL-3.0-or-later` and the repository has no licence
-- **THEN** the skill asks which one to apply, with MIT offered as the default
+- **WHEN** a personal instance allows `GPL-3.0-or-later` and `MIT`, in that order, and the repository has no licence
+- **THEN** the skill asks which one to apply, with GPLv3 offered as the default
 
 #### Scenario: Personal repository that already has an allowed licence
 - **WHEN** a personal repository already carries GPLv3 and GPLv3 is in `{LICENCES}`
