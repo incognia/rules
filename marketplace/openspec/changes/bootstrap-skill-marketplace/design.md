@@ -13,8 +13,8 @@ See `proposal.md` for the motivation. Two sources shape the approach:
   script that links them into each agent's folder.
 - **Reference result:** the `k1` marketplace, built from those skills for one organisation
   with teams in two countries and three documentation languages. Its history (about seventy
-  commits) settled most decisions below. It is an example instance: its values appear only
-  in the parameter table.
+  commits) settled most decisions below. It is an example instance, and its own values are
+  not recorded here: the parameter table shows a fictional organisation.
 
 Claude Code constraints that every decision respects:
 
@@ -66,40 +66,40 @@ Claude Code constraints that every decision respects:
 Every placeholder in the specs is one of these. An instance records its values in its own
 `AGENTS.md` (and, if it keeps OpenSpec, in its `openspec/config.yaml` context).
 
-| Parameter | Meaning | Reference instance `k1` |
-|-----------|---------|-------------------------|
+| Parameter | Meaning | Example (fictional instance) |
+|-----------|---------|------------------------------|
 | `{PROJECT_MODE}` | Project gate: `corporate` (a company, its data in every profile) or `personal` (one person, flat profile) | `corporate`; the origin `rules` would be `personal` |
-| `{ORG}` | Owner of the marketplace: the company (`corporate`) or the person (`personal`) | Kabat One |
-| `{MARKETPLACE}` | Marketplace name; plugins install as `<plugin>@{MARKETPLACE}` | `k1` |
-| `{TEAMS}` | Teams that publish and use plugins (`corporate` only) | two teams, Mexico and Israel |
+| `{ORG}` | Owner of the marketplace: the company (`corporate`) or the person (`personal`) | Example Organisation |
+| `{MARKETPLACE}` | Marketplace name; plugins install as `<plugin>@{MARKETPLACE}` | `example` |
+| `{TEAMS}` | Teams that publish and use plugins (`corporate` only) | two teams, in two countries |
 | `{COMPANY_FIELDS}` | Company data each user's profile holds (`corporate` only); the company's own name and legal name come from `{ORG}` and `{LICENCE_HOLDER}` | team, role, job title and email signature |
 | `{GIT_HOST}` | Forge of the marketplace and of most repositories: `gitlab` or `github` | `gitlab` |
 | `{GIT_HOST_DOMAIN}` | SSH host of that forge | `gitlab.com` |
 | `{MARKETPLACE_URL}` | SSH URL of the marketplace repository | `git@gitlab.com:<group>/skill-marketplace.git` |
-| `{ORG_NAMESPACES}` | Forge namespaces whose repositories belong to `{ORG}`: the company's groups, or the person's own namespace | the organisation's top-level group |
-| `{EMAIL_DOMAINS}` | Email domains allowed for commits, the first one preferred (`corporate` only; `personal` has no allow-list) | `kabatone.com` first, plus a second corporate domain |
+| `{ORG_NAMESPACES}` | Forge namespaces whose repositories belong to `{ORG}`: the company's groups, or the person's own namespace | `example-org` |
+| `{EMAIL_DOMAINS}` | Email domains allowed for commits, the first one preferred (`corporate` only; `personal` has no allow-list) | `example.com` first, plus `example.org` |
 | `{DOC_LANGUAGE}` | Language of `README.md` (source of truth) and every other document | international English (UK) |
-| `{DOC_TRANSLATIONS}` | Languages of `README.<lang>.md` translations | Spanish Mexican (`es`), Hebrew (`he`) |
+| `{DOC_TRANSLATIONS}` | Languages of `README.<lang>.md` translations | Spanish Mexican (`es`), French (`fr`) |
 | `{DESCRIPTION_LANGUAGES}` | Languages of every plugin, catalogue-entry and skill description | English and Spanish |
 | `{CONVERSATION_LANGUAGES}` | Languages the skills talk to users in | `en`, `es` |
 | `{FORMAT_MODE}` | Format gate: `multinational` (UTC dates, changelogs in international English, UK) or `regional` (dates in `{LOCAL_TZ}`, changelogs in `{REGION_LANGUAGE}`) | `multinational` (teams in two countries, one with daylight saving) |
-| `{LOCAL_TZ}` | Time zone of the region as a full POSIX `TZ` string (offset, plus daylight-saving rules where the region has them), never an IANA name | `CST6` (Mexico City, UTC−6, no daylight saving since 2022); with daylight saving, Israel would be `IST-2IDT,M3.4.4/26,M10.5.0` |
+| `{LOCAL_TZ}` | Time zone of the region as a full POSIX `TZ` string (offset, plus daylight-saving rules where the region has them), never an IANA name | `CST6` (Mexico City, UTC−6, no daylight saving since 2022); D12 shows a region with daylight saving |
 | `{REGION_LANGUAGE}` | Language of changelogs and release notes in `regional` mode | Spanish Mexican (only for repositories kept with `/git:changelogger`) |
-| `{LICENCES}` / `{LICENCE_HOLDER}` | Licences allowed for `{ORG}`'s repositories, as SPDX identifiers, the first one the default and the marketplace's own (`corporate`: exactly one; `personal`: one or more, chosen per repository); copyright holder (the company's legal name, or the person) | `MIT` / Kabat One; a `personal` instance like the origin: `MIT`, `GPL-3.0-or-later` / the person |
-| `{ORIGIN_REF}` | Tag of the public `rules` repository the instance starts from, recorded in its own copy of this design | a release tag such as `v0.1.0` (`k1` predates the tags) |
+| `{LICENCES}` / `{LICENCE_HOLDER}` | Licences allowed for `{ORG}`'s repositories, as SPDX identifiers, the first one the default and the marketplace's own (`corporate`: exactly one; `personal`: one or more, chosen per repository); copyright holder (the company's legal name, or the person) | `MIT` / Example Organisation Ltd; a `personal` instance like the origin: `MIT`, `GPL-3.0-or-later` / the person |
+| `{ORIGIN_REF}` | Tag of the public `rules` repository the instance starts from, recorded in its own copy of this design | a release tag, `vX.Y.Z` |
 | `{LICENCE_FOOTER_LANGUAGE}` | Default language of the README licence footer | Spanish |
-| `{CONFIG_DIR}` | Per-user configuration folder (profile, credentials) | `~/.config/k1/` |
-| `{CACHE_DIR}` | Per-user cache folder prefix | `~/.cache/k1-<plugin>` |
-| `{ENV_PREFIX}` | Prefix of every environment variable the plugins read | `K1_` |
+| `{CONFIG_DIR}` | Per-user configuration folder (profile, credentials) | `~/.config/example/` |
+| `{CACHE_DIR}` | Per-user cache folder prefix | `~/.cache/example-<plugin>` |
+| `{ENV_PREFIX}` | Prefix of every environment variable the plugins read | `EXAMPLE_` |
 | `{PYTHON_MINIMUMS}` | Minimum patch release per supported Python branch | 3.11.18, 3.12.16, 3.13.18, 3.14.10, 3.15.2 (October 2026) |
 | `{SECRET_STORE}` | Where runtime secrets come from, besides per-user files | a secrets manager on the control plane |
 | `{PLUGINS}` | Optional plugins the instance includes besides `git` and `ai` | `sdd`, `security`, `provision`, `llm` |
 | `{CATALOGUE}` | Whether a generated catalogue page is published, and where | yes, on the forge's static pages, members only |
-| `{WIKI}` | Wiki that holds specifications (`sdd`) | Confluence |
-| `{SECURITY_CHANNEL}` | Private chat channel for scan reports (`security`) | a private Slack channel |
-| `{SCAN_CI_PROJECT}` | Central CI project that runs scans (`security`) | a DevSecOps project with its own runner |
+| `{WIKI}` | Wiki that holds specifications (`sdd`) | the organisation's wiki, for example Confluence |
+| `{SECURITY_CHANNEL}` | Private chat channel for scan reports (`security`) | a private channel for the security team |
+| `{SCAN_CI_PROJECT}` | Central CI project that runs scans (`security`) | a dedicated project with its own runner |
 | `{CONTROL_PLANE}` | Host that provisions machines and holds infrastructure tokens (`provision`) | a container on the internal network |
-| `{HYPERVISOR}` | Virtualisation platform the control plane drives (`provision`) | Proxmox VE, standalone hosts |
+| `{HYPERVISOR}` | Virtualisation platform the control plane drives (`provision`) | the organisation's hypervisor, for example Proxmox VE |
 
 ## Decisions
 

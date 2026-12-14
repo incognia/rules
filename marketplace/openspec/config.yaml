@@ -8,7 +8,7 @@ context: |
   plugins and skills for any organisation or project. It is generic: every
   organisation-specific value is a parameter written as an upper-case placeholder in braces
   and backticks, for example `{MARKETPLACE}` or `{EMAIL_DOMAINS}`. The parameter table, with
-  the reference instance `k1` as an example, lives in
+  a fictional organisation as an example, lives in
   changes/bootstrap-skill-marketplace/design.md.
 
   Origin: the personal skills and rulesets of the `rules` repository (.agents/skills/,
@@ -35,7 +35,7 @@ rules:
     - Use parameters in braces for every organisation-specific value; give concrete values only as examples of an instance
     - Keep each requirement description at 500 characters or fewer; put examples and edge cases in scenarios
   design:
-    - Record every parameter with its meaning and the value of the reference instance
+    - Record every parameter with its meaning and a fictional example value, never a real organisation's
     - Trace each skill to its origin in the rules repository, or mark it as new
   tasks:
     - "Group tasks by plugin, in the order a new instance builds them: parameters, repository, shared rules, git, the other plugins, CI and verification"
