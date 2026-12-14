@@ -9,6 +9,11 @@ or `scripts/check-pr.sh`) are GPLv3. An instance whose own licence is GPLv3 may 
 them; an instance under MIT or another licence uses them only as a description of the behaviour
 and writes its own implementation from these specs.
 
+Personal data of the origin: those files serve one person, so some hold that person's values.
+Whoever ports one replaces every name, email, account, key name, time zone, `~/rules/` path and
+technology of the author's stack with the instance's parameter, and searches the result for them
+before committing it. The tasks below name the known cases.
+
 ## 1. Parameters
 
 - [ ] 1.0 **Project gate:** choose `{PROJECT_MODE}`: `corporate` (company data in every profile: `{COMPANY_FIELDS}`, `{EMAIL_DOMAINS}`, the company's licence and `{TEAMS}`) or `personal` (flat profile, any email the owner has, their own licence). No later task starts until it is recorded
@@ -20,7 +25,7 @@ and writes its own implementation from these specs.
 
 ## 2. Repository skeleton
 
-- [ ] 2.0 Create a new, dedicated repository for the marketplace on `{GIT_HOST}` (every later task runs there, never in the origin `rules` repository or in the reference instance's repository) and set the maintainer's identity and SSH remote, until `/git:init` exists, with the origin's `.agents/skills/git-init/SKILL.md`, `cot/git_init.md`, `rulesets/GIT.md` and `scripts/git-init-context.sh` (adapt its personal and corporate contexts and default keys to the maintainer's own)
+- [ ] 2.0 Create a new, dedicated repository for the marketplace on `{GIT_HOST}` (every later task runs there, never in the origin `rules` repository or in the reference instance's repository) and set the maintainer's identity and SSH remote, until `/git:init` exists, with the origin's `.agents/skills/git-init/SKILL.md`, `cot/git_init.md`, `rulesets/GIT.md` and `scripts/git-init-context.sh` (the script hard-codes the author's name, two emails, forge accounts and default keys for its personal and corporate contexts: replace them all with the maintainer's own)
 - [ ] 2.1 Copy into it the origin's starter kit (`marketplace/kit/`, MIT like all of `marketplace/`, so a corporate instance can use it; `marketplace/kit/README.md` explains it): `kit/skeleton/` as the repository root (`.claude-plugin/marketplace.json`, the example plugin with the inline skill `hello`, the forked skill `report`, `scripts/` and `references/`, `scripts/python_check.py`, `tests/`, `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `RELEASING.md`, `README.md` and `.gitignore`), then remove or rename the example plugin. Only `kit/skeleton/` is copied as is; `kit/templates/` and `kit/ci/` are taken piece by piece in tasks 2.7, 4.4 and 10.2
 - [ ] 2.2 Add `LICENSE` (the first of `{LICENCES}`, `{LICENCE_HOLDER}`; the kit ships none, because it depends on the instance) and check that the kit's `.gitignore` excludes environment files, keys, Python caches, editor files and the generated catalogue output
 - [ ] 2.3 Adapt the kit's `.claude-plugin/marketplace.json`: `name` `{MARKETPLACE}`, the multilingual description and `owner`; keep the example plugin's entry until the first real plugin replaces it (task 4.1)
@@ -52,7 +57,7 @@ and writes its own implementation from these specs.
 - [ ] 4.10 Write `scripts/forge.py` (`info`, `normalise`; exit `3` on an unknown host) and the `/git:mr` skill for GitLab and GitHub
 - [ ] 4.11 Write the `/git:release` skill: version format, preconditions, tag history, SemVer check, annotated tag, notes from the changelog, fork safety
 - [ ] 4.12 Write `scripts/license.py` (`plan`, `apply`, markers, approval exit codes, the choice among `{LICENCES}`) and the `/git:license` skill with the `{ORG_NAMESPACES}` check, from the origin's `.agents/skills/licensing/SKILL.md`, `cot/licensing.md`, `rulesets/LICENSING.md` and `rulesets/ATTRIBUTION.md`
-- [ ] 4.12b Write `scripts/check_pr.sh` and the `/git:pr-check` skill from the origin's `scripts/check-pr.sh`, `rulesets/PR_CHECK.md` and `cot/pr_check.md`, with its tests, and document the CI job that runs it from a pinned marketplace version
+- [ ] 4.12b Write `scripts/check_pr.sh` and the `/git:pr-check` skill from the origin's `scripts/check-pr.sh`, `rulesets/PR_CHECK.md` and `cot/pr_check.md`, with its tests; the origin's check for future changelog dates fixes Mexico City time (`TZ=CST6` and its messages): use UTC or `{LOCAL_TZ}`, as `{FORMAT_MODE}` declares. Document the CI job that runs it from a pinned marketplace version
 - [ ] 4.13 Validate the plugin, update the README table and its translations, and record the release in `CHANGELOG.md`
 - [ ] 4.14 From here on, commit the marketplace with its own changelog skill (the one of its `{FORMAT_MODE}`) and `/git:commit`
 
@@ -64,7 +69,7 @@ and writes its own implementation from these specs.
 ## 6. `sdd` plugin (if selected)
 
 - [ ] 6.1 Create `plugins/sdd/` with its manifest, README and a copy of `python_check.py`
-- [ ] 6.2 Write the rubric in `skills/readiness/references/` from the origin's `rulesets/SDD_READINESS.md` (in Spanish: translate it), `cot/sdd_readiness.md` and `.agents/skills/sdd-readiness/SKILL.md`, with Platform Readiness criteria fitted to the organisation's stack
+- [ ] 6.2 Write the rubric in `skills/readiness/references/` from the origin's `rulesets/SDD_READINESS.md` (in Spanish: translate it), `cot/sdd_readiness.md` and `.agents/skills/sdd-readiness/SKILL.md`, replacing the author's stack in the Platform Readiness criteria (Argo CD, Istio, Vault) with the organisation's, and `~/rules/.env` and `~/rules/scripts/` with `{CONFIG_DIR}` and the plugin's own `scripts/`
 - [ ] 6.3 Write the `{WIKI}` client and comment builder in `scripts/` (setup check without secrets, post, find the marked thread, reply), starting from the origin's `scripts/atlassian/` (`adf_lib.py`, `find_marked_comment.py`, `confluence-management.sh`), and the `/sdd:readiness` skill
 - [ ] 6.4 Test it on a real page through the connector only and with the user's token, including a re-assessment in the same thread
 
