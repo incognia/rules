@@ -73,6 +73,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.15"
+          # The runner may cache a patch release below the minimum of python_check.py.
+          check-latest: true
       - run: npm ci
       - name: Validate the specs, their sync with the change, and the starter kit
         run: bash scripts/check-marketplace.sh
