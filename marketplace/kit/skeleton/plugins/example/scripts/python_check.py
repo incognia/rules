@@ -19,14 +19,14 @@ import sys
 
 # Minimum patch release per supported branch. Branches below the lowest one
 # are end of life; branches above the highest one are accepted.
-# Current as of November 2026. Check https://www.python.org/downloads/ when you
+# Current as of December 2026. Check https://www.python.org/downloads/ when you
 # instantiate the marketplace and raise every copy together on each security release.
 MINIMUMS = {
     (3, 11): 18,
     (3, 12): 16,
     (3, 13): 18,
-    (3, 14): 10,
-    (3, 15): 2,
+    (3, 14): 11,
+    (3, 15): 3,
 }
 
 # Prefix of the instance's environment variables ({ENV_PREFIX}).

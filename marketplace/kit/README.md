@@ -1,6 +1,6 @@
 # Kit de arranque del *marketplace*
 
-*Última modificación: 11 de diciembre de 2026, 16:00 (CST)*
+*Última modificación: 14 de diciembre de 2026, 07:56 (CST)*
 
 Esqueleto copiable para levantar un *marketplace* de *plugins* de Claude Code desde cero. Las *specs* de [../openspec/](../openspec/) dicen **qué** debe cumplir el *marketplace*; este kit trae **con qué empezar**: un repositorio mínimo que ya pasa `claude plugin validate`, con un *plugin* de ejemplo, las plantillas y el CI.
 
@@ -68,7 +68,7 @@ kit/
 - **`${CLAUDE_PLUGIN_ROOT}` se sustituye en `SKILL.md`, pero no existe como variable en Bash.** Cada comando lleva la ruta completa, y los archivos de `references/` se nombran por ruta completa: una liga relativa de Markdown no funciona desde una *skill*.
 - **`context: fork` solo para *skills* que no necesitan la conversación** (como un CHANGELOG). Una *skill* de *commits* nunca corre en subagente, porque su *trailer* lee la sesión principal.
 - **La versión vive solo en `plugin.json`** y cambia en cada *release*; la entrada del catálogo nunca lleva versión.
-- **`python_check.py` es idéntico en todas sus copias**; las pruebas y el CI lo comparan. Sus mínimos son los vigentes a noviembre de 2026: revísalos al instanciar.
+- **`python_check.py` es idéntico en todas sus copias**; las pruebas y el CI lo comparan. Sus mínimos son los vigentes a diciembre de 2026: revísalos al instanciar.
 
 ## Verificación en este repositorio
 

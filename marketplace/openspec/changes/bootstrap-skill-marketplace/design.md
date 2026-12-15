@@ -91,7 +91,7 @@ Every placeholder in the specs is one of these. An instance records its values i
 | `{CONFIG_DIR}` | Per-user configuration folder (profile, credentials) | `~/.config/example/` |
 | `{CACHE_DIR}` | Per-user cache folder prefix | `~/.cache/example-<plugin>` |
 | `{ENV_PREFIX}` | Prefix of every environment variable the plugins read | `EXAMPLE_` |
-| `{PYTHON_MINIMUMS}` | Minimum patch release per supported Python branch | 3.11.18, 3.12.16, 3.13.18, 3.14.10, 3.15.2 (October 2026) |
+| `{PYTHON_MINIMUMS}` | Minimum patch release per supported Python branch | 3.11.18, 3.12.16, 3.13.18, 3.14.11, 3.15.3 (December 2026) |
 | `{SECRET_STORE}` | Where runtime secrets come from, besides per-user files | a secrets manager on the control plane |
 | `{PLUGINS}` | Optional plugins the instance includes besides `git` and `ai` | `sdd`, `security`, `provision`, `llm` |
 | `{CATALOGUE}` | Whether a generated catalogue page is published, and where | yes, on the forge's static pages, members only |
