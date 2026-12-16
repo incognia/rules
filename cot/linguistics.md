@@ -18,7 +18,7 @@ Pasos:
 1) Acción: verificar dialecto y regionalismos.
    Resultado: marcar peninsularismos («ordenador», «fichero», «vale»), argentinismos («piola»), colombianismos («bacano»), otros («chévere») y reemplazar por es_MX («computadora», «archivo», «está bien», «excelente» y otros).
 2) Acción: evitar calcos del inglés frecuentes.
-   Resultado: «hacer/ejecutar» (no «realizar» cuando sea calcado), «aplicar/poner en práctica» (no «implementar»), «admitir/permitir» (no «soportar»), «cambios incompatibles» (no «cambios rompedores»), «ahora» (no «actualmente»), etcétera.
+   Resultado: «hacer/ejecutar» (no «realizar» cuando sea calcado), «aplicar/poner en práctica» (no «implementar»), «admitir/permitir» (no «soportar»), «cambios incompatibles» (no «cambios rompedores»), «ahora» (no «actualmente»), «*commit*» en cursiva o «hacer *commit*» (no «comprometer» ni «comprometido»), etcétera.
 3) Acción: normalizar terminología técnica prioritaria.
    Resultado: «IA», «TI», «computadora», «archivo», «carpeta», «aplicación», «almacenamiento», «predeterminado», «clúster», «métricas», «nodo».
 4) Acción: revisar verbos técnicos.

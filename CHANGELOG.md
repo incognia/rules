@@ -3,6 +3,10 @@
 **Nota:** Todas las fechas están en zona horaria CST de Ciudad de México (UTC-6).
 
 <!-- markdownlint-disable MD013 MD024 MD022 MD032 -->
+## [2026-12-16] - Evitar el calco «comprometer» en las reglas de lingüística
+
+- feat: agregar a `rulesets/LINGUISTICS.md` (lista «Calcos del inglés») la línea «Comprometer» (*to commit*) → «*commit*» en cursiva o «hacer *commit*», y «comprometido» → «con *commit*» o «confirmado», y a `cot/linguistics.md` (paso 2, calcos frecuentes) que se diga «*commit*» en cursiva o «hacer *commit*» y nunca «comprometer» ni «comprometido», porque «comprometer» es un calco del inglés que Rodrigo pidió evitar
+
 ## [2026-12-15] - Registrar los aprendizajes de la iteración `agora` en la receta del *marketplace*
 
 - docs: agregar `marketplace/APRENDIZAJES.md`, que recoge lo que salió mal al construir `agora`, el *marketplace* personal de FaradaySTEM, a partir de esta receta (tamaño desproporcionado, CI en cada *push*, herramientas descargadas en cada corrida, versiones flotantes, una receta peor que su referencia `k1`, infraestructura para un defecto de una línea y un agente que se adelantó), sus causas raíz y lo que la receta debe cambiar (kit con *plugins* terminados, un *script* que construye en lugar de un agente que interpreta, modo personal mínimo, CI de equipo corregido y reglas de arreglo mínimo y de versiones exactas en el `AGENTS.md` del kit), con los siguientes pasos; no se borra ni se cambia nada más hasta corregir la receta

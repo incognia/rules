@@ -61,6 +61,7 @@
 - «Direccionar» (directing) → «Dirigir/Llevar/Trasladar»
 - «App» (application) → «Aplicación»
 - «De manual» o «de libro de texto» (textbook) → «Elemental» o «Básico»
+- «Comprometer» (to commit) → «*commit*» en cursiva o «hacer *commit*»; «comprometido» → «con *commit*» o «confirmado»
 
 ### Peninsularismos (España)
 
