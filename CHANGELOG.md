@@ -3,6 +3,10 @@
 **Nota:** Todas las fechas están en zona horaria CST de Ciudad de México (UTC-6).
 
 <!-- markdownlint-disable MD013 MD024 MD022 MD032 -->
+## [2026-12-15] - Registrar los aprendizajes de la iteración `agora` en la receta del *marketplace*
+
+- docs: agregar `marketplace/APRENDIZAJES.md`, que recoge lo que salió mal al construir `agora`, el *marketplace* personal de FaradaySTEM, a partir de esta receta (tamaño desproporcionado, CI en cada *push*, herramientas descargadas en cada corrida, versiones flotantes, una receta peor que su referencia `k1`, infraestructura para un defecto de una línea y un agente que se adelantó), sus causas raíz y lo que la receta debe cambiar (kit con *plugins* terminados, un *script* que construye en lugar de un agente que interpreta, modo personal mínimo, CI de equipo corregido y reglas de arreglo mínimo y de versiones exactas en el `AGENTS.md` del kit), con los siguientes pasos; no se borra ni se cambia nada más hasta corregir la receta
+
 ## [2026-12-14] - Subir los mínimos de Python y reforzar el CI con la versión más reciente del parche y con Gitleaks sin licencia
 
 - ci: reemplazar en `marketplace/kit/ci/github.yaml` la acción oficial `gitleaks/gitleaks-action@v3.0.0`, que exige una llave de licencia en las organizaciones, por el binario MIT de Gitleaks 8.30.1: se descarga del lanzamiento oficial, se comprueba con su suma SHA-256 fijada y escanea todo el historial con `gitleaks git --redact --no-banner .`, sin imprimir los valores de los secretos
