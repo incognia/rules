@@ -3,6 +3,10 @@
 **Nota:** Todas las fechas están en zona horaria CST de Ciudad de México (UTC-6).
 
 <!-- markdownlint-disable MD013 MD024 MD022 MD032 -->
+## [2026-12-28] - Proponer una imagen de CI propia para el kit del *marketplace*
+
+- docs: agregar el *change* `bake-kit-ci-image` (`marketplace/openspec/changes/bake-kit-ci-image/`: `.openspec.yaml`, `proposal.md`, `tasks.md` y el delta `specs/marketplace-repository/spec.md`, con tres requisitos agregados y uno modificado): los *jobs* de las plantillas de CI del kit no descargan herramientas al correr, sino que usan por *digest* una imagen propia, definida con bases por *digest* y herramientas por versión y suma de verificación, que construye un *job* aparte en la rama predeterminada y publica en `{CI_REGISTRY}`; agrega los parámetros `{CI_RUNNER}`, `{CI_BUILD_RUNNER}` y `{CI_REGISTRY}`, exige que cada validación que bloquea diga por escrito el riesgo que evita, de qué depende y qué pasa si se cae, y matiza que las imágenes de CI sean glibc con la única excepción del cliente del *job* de construcción; es solo una propuesta: las plantillas, el kit y la *spec* principal no cambian
+
 ## [2026-12-16] - Evitar el calco «comprometer» en las reglas de lingüística
 
 - feat: agregar a `rulesets/LINGUISTICS.md` (lista «Calcos del inglés») la línea «Comprometer» (*to commit*) → «*commit*» en cursiva o «hacer *commit*», y «comprometido» → «con *commit*» o «confirmado», y a `cot/linguistics.md` (paso 2, calcos frecuentes) que se diga «*commit*» en cursiva o «hacer *commit*» y nunca «comprometer» ni «comprometido», porque «comprometer» es un calco del inglés que Rodrigo pidió evitar
