@@ -1,6 +1,6 @@
 # Kit de arranque del *marketplace*
 
-*Última modificación: 29 de diciembre de 2026, 05:06 (CST)*
+*Última modificación: 29 de diciembre de 2026, 05:37 (CST)*
 
 Esqueleto copiable para levantar un *marketplace* de *plugins* de Claude Code desde cero. Las *specs* de [../openspec/](../openspec/) dicen **qué** debe cumplir el *marketplace*; este kit trae **con qué empezar**: un repositorio mínimo que ya pasa `claude plugin validate`, con un *plugin* de ejemplo, las plantillas y el CI.
 
@@ -87,6 +87,7 @@ Mientras tanto, valida a mano como en el paso 5. Ten en cuenta:
 - **Nunca construyas la imagen en tu computadora:** solo el *job*, en un *runner* con Docker.
 - **Las sumas del `Containerfile` son para Linux x64.** En otra arquitectura, cámbialas.
 - **Para subir una versión,** cambia primero `ci/` y, cuando salga la imagen, el *digest* de las validaciones.
+- **Secretos en ramas sin revisar:** la validación `secrets` solo revisa la historia de la rama que se valida, para que una fuga en otra rama no bloquee a las demás. Por eso, nadie detecta un secreto en una rama que nunca abre un *pull request* o *merge request*.
 - **GitHub y los *forks*:** si la imagen es privada, un *pull request* desde un *fork* puede no tener permiso para leerla.
 
 ## Convenciones que el esqueleto ya aplica

@@ -5,6 +5,7 @@
 <!-- markdownlint-disable MD013 MD024 MD022 MD032 -->
 ## [2026-12-29] - Corregir las plantillas de CI del kit del *marketplace* tras probarlas en GitHub
 
+- docs: aclarar en `marketplace/kit/README.md`, en la lista de «CI sin descargas», que la validación `secrets` solo revisa la historia de la rama que se valida, de modo que nadie detecta un secreto en una rama que nunca abre un *pull request* o *merge request*, y actualizar su fecha de «Última modificación»
 - fix: corregir las plantillas de CI del kit del *marketplace* con lo que salió de probarlas en un repositorio real de GitHub: `marketplace/kit/ci/image/build.sh` reintenta hasta tres veces cada subida (la copia de las bases y la imagen), porque el registro de GitHub negó dos veces la primera subida de un paquete nuevo y una falta real de permiso sigue fallando en el tercer intento; en la validación `secrets` de `marketplace/kit/ci/github.yaml` y `marketplace/kit/ci/gitlab-ci.yaml`, Gitleaks revisa solo la historia de la rama (`--log-opts=HEAD`), porque antes un secreto en otra rama bloqueaba los *pull requests* de las demás, y muestra el archivo y la regla con el valor oculto (`--verbose` con `--redact`); `marketplace/kit/README.md` dice ahora que las plantillas de GitHub se probaron el 29 de diciembre de 2026 y las de GitLab todavía no, con la fecha de «Última modificación»; la tarea 4.2 de `bake-kit-ci-image` sigue abierta por GitLab
 
 ## [2026-12-28] - Proponer una imagen de CI propia para el kit del *marketplace*
