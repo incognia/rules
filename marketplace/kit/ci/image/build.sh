@@ -11,6 +11,18 @@ here=$(dirname "$0")
 # shellcheck source=/dev/null
 . "$here/bases.sh"
 
+# Run a push up to three times: a registry may deny the first push of a new package
+# (GitHub's does, now and then). A real lack of permission still fails after the third.
+retry() {
+    attempt=1
+    until "$@"; do
+        [ "$attempt" -lt 3 ] || return 1
+        attempt=$((attempt + 1))
+        echo "Push failed; attempt $attempt of 3" >&2
+        sleep 5
+    done
+}
+
 # Copy a base to your registry, keeping its digest, unless it is already there.
 mirror() {
     name=$1 source=$2
@@ -20,7 +32,7 @@ mirror() {
         echo "Base $name: already in the registry ($digest)"
     else
         echo "Base $name: copied from $tagged"
-        docker buildx imagetools create --tag "$copy:${tagged##*:}" "$source"
+        retry docker buildx imagetools create --tag "$copy:${tagged##*:}" "$source"
         docker buildx imagetools inspect "$copy@$digest" >/dev/null
     fi
 }
@@ -34,6 +46,6 @@ docker build \
     --label "org.opencontainers.image.revision=$REVISION" \
     --label "org.opencontainers.image.source=$SOURCE_URL" \
     -f "$here/Containerfile" -t "$image" "$here"
-docker push "$image"
+retry docker push "$image"
 echo "Use this reference in the check jobs:"
 docker image inspect --format '{{index .RepoDigests 0}}' "$image"

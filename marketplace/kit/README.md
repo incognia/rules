@@ -1,6 +1,6 @@
 # Kit de arranque del *marketplace*
 
-*Última modificación: 28 de diciembre de 2026, 23:54 (CST)*
+*Última modificación: 29 de diciembre de 2026, 05:06 (CST)*
 
 Esqueleto copiable para levantar un *marketplace* de *plugins* de Claude Code desde cero. Las *specs* de [../openspec/](../openspec/) dicen **qué** debe cumplir el *marketplace*; este kit trae **con qué empezar**: un repositorio mínimo que ya pasa `claude plugin validate`, con un *plugin* de ejemplo, las plantillas y el CI.
 
@@ -105,4 +105,4 @@ Mientras tanto, valida a mano como en el paso 5. Ten en cuenta:
 ~/rules/scripts/check-marketplace.sh
 ```
 
-Estas plantillas de CI todavía no se han ejecutado en un repositorio real: confirma en tu *runner* que `claude plugin validate` corre sin autenticación antes de depender de él.
+Las plantillas de GitHub se probaron el 29 de diciembre de 2026 en un repositorio real; las de GitLab todavía no: confirma en tu *runner* que `claude plugin validate` corre sin autenticación antes de depender de él.

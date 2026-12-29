@@ -35,10 +35,11 @@ scripts:
     - find . -name '*.py' -print0 | xargs -0 python3 -m py_compile
     - python3 -m unittest discover -s tests
 
-# Prevents: a credential published in the history. Scans all of it, not a shallow clone.
+# Prevents: a credential published in the history. Scans all the history
+# of the branch, not a shallow clone, and no other branch: a leak there must not block this one.
 secrets:
   extends: .check
   variables:
     GIT_DEPTH: "0"
   script:
-    - gitleaks git --redact --no-banner .
+    - gitleaks git --log-opts=HEAD --verbose --redact --no-banner .
