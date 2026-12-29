@@ -1,0 +1,50 @@
+# CI image of the marketplace: everything the check jobs run, already installed, so none of
+# them downloads anything. Built only by the build job, on the default branch, with
+# ci/build.sh; the check jobs use it by digest and keep the one they pin until you raise it.
+# Linux x64: another architecture changes the two *_LINUX_X64_* checksums and names.
+
+ARG PYTHON_IMAGE
+ARG NODE_IMAGE
+
+FROM ${NODE_IMAGE} AS node
+
+FROM ${PYTHON_IMAGE}
+
+# npm view <package>@<version> dist.integrity
+ARG CLAUDE_CODE_VERSION=2.1.352
+ARG CLAUDE_CODE_INTEGRITY=sha512-SJ3an3uMjSlPEeon8Gwn1y0fv8/tyV8KJue8NJyrY8OvsSZEodkoBW4C7I2M6d/PJhxRI20U8Kv5O1Bf0XA9xQ==
+ARG CLAUDE_CODE_LINUX_X64_INTEGRITY=sha512-vQxyky4iTGbBPk9U8I4LGM7TR7M2pqfxhuMtGp5naZCjBB6nPeCOs61EgMmPrcGwq89/Q9EjNnOV9U1rCVWzBQ==
+# gitleaks_<version>_checksums.txt of the release
+ARG GITLEAKS_VERSION=8.30.1
+ARG GITLEAKS_LINUX_X64_SHA256=551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+
+# Node.js and npm come from the official image, on the same distribution release
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
+RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
+
+# git: Gitleaks reads the history with it; libatomic1: Node.js needs it.
+# The checkout may belong to another user than the job's: git must trust it.
+RUN apt-get update -qq \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends git libatomic1 \
+    && rm -rf /var/lib/apt/lists/* \
+    && git config --system --add safe.directory '*'
+
+RUN set -eu; \
+    check() { \
+      found="$(npm view "$1@${CLAUDE_CODE_VERSION}" dist.integrity)"; \
+      [ "$found" = "$2" ] || { echo "integrity of $1 is $found, not the pinned $2" >&2; exit 1; }; \
+    }; \
+    check @anthropic-ai/claude-code "$CLAUDE_CODE_INTEGRITY"; \
+    check @anthropic-ai/claude-code-linux-x64 "$CLAUDE_CODE_LINUX_X64_INTEGRITY"; \
+    npm install --global --no-fund --no-audit "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"; \
+    npm cache clean --force
+
+RUN set -eu; \
+    url="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"; \
+    python3 -c 'import sys, urllib.request; urllib.request.urlretrieve(sys.argv[1], sys.argv[2])' "$url" /tmp/gitleaks.tar.gz; \
+    echo "${GITLEAKS_LINUX_X64_SHA256}  /tmp/gitleaks.tar.gz" | sha256sum --check; \
+    tar -xzf /tmp/gitleaks.tar.gz -C /usr/local/bin gitleaks; \
+    rm /tmp/gitleaks.tar.gz
+
+RUN claude --version && gitleaks version && python3 --version && node --version && git --version

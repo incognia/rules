@@ -1,0 +1,27 @@
+# Builds the CI image on GitLab. Copy to ci/image.gitlab-ci.yml; .gitlab-ci.yml includes it.
+#
+# The only job that reaches the Internet for tools. It runs on the default branch, when a
+# file of ci/ changes or when someone starts a pipeline by hand, and prints the digest the
+# check jobs use. If it fails, nothing else does: they keep the digest they pin.
+# <build-runner>: tag of a runner whose jobs can use a Docker engine.
+# IMAGE_REPO: this repository's own registry; change it, and the login, if yours is another.
+ci-image:
+  stage: build
+  # Alpine-based, the only exception to the glibc rule: it only drives the build.
+  image: docker.io/library/docker:29.10.2-cli@sha256:cc8dfc3346c62e18fef4a763004e6a4a09edbe23c2796b5a531bc416fea27439
+  tags: ["<build-runner>"]
+  resource_group: ci-image
+  allow_failure: true
+  variables:
+    GIT_DEPTH: "1"
+    IMAGE_REPO: $CI_REGISTRY_IMAGE
+    REVISION: $CI_COMMIT_SHA
+    SOURCE_URL: $CI_PROJECT_URL
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - sh ci/build.sh
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "web"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      changes:
+        - ci/**/*

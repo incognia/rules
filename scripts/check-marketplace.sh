@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Check that marketplace/ is consistent: OpenSpec validation, main specs in sync
-# with the unarchived change, and the starter kit (copies, JSON, tests).
+# with the unarchived change, and the starter kit (copies, JSON, CI, tests).
 # Usage: scripts/check-marketplace.sh   (from anywhere in the repository)
 # Exit codes: 0 = all checks pass, 1 = a check failed.
 set -Eeuo pipefail
@@ -35,6 +35,10 @@ step "Kit: JSON files parse"
 find "$KIT" -name '*.json' -print0 | while IFS= read -r -d '' file; do
     python3 -m json.tool "$file" >/dev/null || { echo "invalid JSON: $file" >&2; exit 1; }
 done
+
+step "Kit: CI checks download nothing"
+bash "$REPO_ROOT/scripts/tests/check-kit-ci.test.sh"
+bash "$REPO_ROOT/scripts/check-kit-ci.sh"
 
 step "Kit: tests"
 (cd "$KIT/skeleton" && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests)

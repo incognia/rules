@@ -98,6 +98,9 @@ Every placeholder in the specs is one of these. An instance records its values i
 | `{WIKI}` | Wiki that holds specifications (`sdd`) | the organisation's wiki, for example Confluence |
 | `{SECURITY_CHANNEL}` | Private chat channel for scan reports (`security`) | a private channel for the security team |
 | `{SCAN_CI_PROJECT}` | Central CI project that runs scans (`security`) | a dedicated project with its own runner |
+| `{CI_RUNNER}` | Runner label or tag of the CI checks; the organisation's own is recommended, a `personal` instance may use the forge's hosted one | the tag of the organisation's runner |
+| `{CI_BUILD_RUNNER}` | Runner whose jobs can build container images, for the CI image; it may be `{CI_RUNNER}` | the tag of a runner with Docker |
+| `{CI_REGISTRY}` | Container registry of the CI image | the marketplace repository's own registry on `{GIT_HOST}` |
 | `{CONTROL_PLANE}` | Host that provisions machines and holds infrastructure tokens (`provision`) | a container on the internal network |
 | `{HYPERVISOR}` | Virtualisation platform the control plane drives (`provision`) | the organisation's hypervisor, for example Proxmox VE |
 

@@ -1,33 +1,44 @@
-# Example CI for a marketplace hosted on GitLab. Copy to .gitlab-ci.yml.
-# Images are glibc-based slim images with an explicit version, never musl-based ones.
+# Checks of a marketplace hosted on GitLab. Copy to .gitlab-ci.yml in the second merge
+# request, when the CI image exists; in the first one, .gitlab-ci.yml is only the `include`.
+#
+# No check downloads anything: every tool is in the CI image, used by digest. They depend
+# only on GitLab and its registry. If those are down, nothing runs and nothing merges.
+# <check-runner>: tag of the runner; <digest>: the one the ci-image job printed.
 # Check that `claude plugin validate` runs unauthenticated on your runner before relying on it.
-stages: [check]
+include:
+  - local: ci/image.gitlab-ci.yml
 
 workflow:
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
+.check:
+  stage: test
+  # Do not wait for a new image: this one is already built.
+  needs: []
+  image: "$CI_REGISTRY_IMAGE/ci@sha256:<digest>"
+  tags: ["<check-runner>"]
+
+# Prevents: a manifest that breaks installation for every user.
 validate:
-  stage: check
-  image: node:22-slim
+  extends: .check
   script:
-    - npm install --global @anthropic-ai/claude-code
     - claude plugin validate .
     - for plugin in plugins/*/; do claude plugin validate "./$plugin"; done
 
+# Prevents: copies of the Python check that differ, and scripts that do not compile or fail.
 scripts:
-  stage: check
-  image: python:3.14-slim
+  extends: .check
   script:
     - for copy in plugins/*/scripts/python_check.py; do cmp scripts/python_check.py "$copy"; done
     - find . -name '*.py' -print0 | xargs -0 python3 -m py_compile
     - python3 -m unittest discover -s tests
 
+# Prevents: a credential published in the history. Scans all of it, not a shallow clone.
 secrets:
-  stage: check
-  image:
-    name: zricethezav/gitleaks:v8.30.1
-    entrypoint: [""]
+  extends: .check
+  variables:
+    GIT_DEPTH: "0"
   script:
-    - gitleaks detect --redact --no-banner
+    - gitleaks git --redact --no-banner .

@@ -1,6 +1,6 @@
 # *Marketplace* de *plugins* para Claude Code: especificación genérica
 
-*Última modificación: 13 de diciembre de 2026, 18:52 (CST)*
+*Última modificación: 28 de diciembre de 2026, 23:54 (CST)*
 
 Proyecto de OpenSpec que especifica cómo construir **desde cero** un *marketplace* de *plugins* y *skills* de Claude Code para cualquier organización o proyecto. Nace de llevar a *plugins* reutilizables las *skills* personales de este repositorio (`.agents/skills/`, `cot/` y `rulesets/`) y toma como referencia de resultado el *marketplace* `k1`, que es solo un ejemplo de instancia, no un requisito.
 
@@ -15,7 +15,7 @@ marketplace/
 ├── kit/                               # kit de arranque copiable (su README.md explica cómo usarlo)
 │   ├── skeleton/                      # raíz de un marketplace nuevo con un plugin de ejemplo
 │   ├── templates/                     # instance.json y encabezados de CHANGELOG por modo
-│   └── ci/                            # CI de ejemplo para GitHub y GitLab
+│   └── ci/                            # imagen de CI propia y validaciones para GitHub y GitLab
 └── openspec/
     ├── config.yaml                    # contexto y reglas del proyecto (idioma, parámetros)
     ├── .markdownlint.yaml             # hereda el lint del repositorio y admite el formato de OpenSpec
@@ -120,7 +120,7 @@ flowchart LR
 2. Desde la raíz del repositorio nuevo, copia el kit de arranque (MIT, como todo `marketplace/`; los detalles están en `marketplace/kit/README.md`). No se copia `kit/` entero: solo `skeleton/` va tal cual a la raíz, y `templates/` y `ci/` se toman pieza por pieza:
    - `kit/skeleton/` es la raíz del *marketplace*: `.claude-plugin/marketplace.json`, un *plugin* de ejemplo (la *skill* `hello` en línea y `report` con *fork*, con `scripts/` y `references/`), `scripts/python_check.py` con sus pruebas, `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `RELEASING.md`, `README.md` y `.gitignore`;
    - de `kit/templates/`, el `instance.*.json` del modo de proyecto (como `scripts/instance.json` del *plugin* `git`) y el `CHANGELOG.*.md` del modo de formato;
-   - de `kit/ci/`, el CI de tu forja.
+   - de `kit/ci/`, la imagen de CI y el CI de tu forja, en dos cambios (sección «CI sin descargas» del README del kit).
 
    Después inicializa OpenSpec y copia el *change*:
 

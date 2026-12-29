@@ -1,6 +1,6 @@
 # Kit de arranque del *marketplace*
 
-*Última modificación: 14 de diciembre de 2026, 07:56 (CST)*
+*Última modificación: 28 de diciembre de 2026, 23:54 (CST)*
 
 Esqueleto copiable para levantar un *marketplace* de *plugins* de Claude Code desde cero. Las *specs* de [../openspec/](../openspec/) dicen **qué** debe cumplir el *marketplace*; este kit trae **con qué empezar**: un repositorio mínimo que ya pasa `claude plugin validate`, con un *plugin* de ejemplo, las plantillas y el CI.
 
@@ -25,8 +25,11 @@ kit/
 │   ├── CHANGELOG.multinational.md         # encabezado canónico en UTC e inglés (UK)
 │   └── CHANGELOG.regional.md              # encabezado canónico en hora local y español mexicano
 └── ci/
-    ├── github.yaml                        # CI de ejemplo para GitHub Actions
-    └── gitlab-ci.yaml                     # CI de ejemplo para GitLab
+    ├── image/                             # imagen de CI: Containerfile, bases.sh y build.sh
+    ├── github-image.yaml                  # GitHub: job que construye la imagen
+    ├── github.yaml                        # GitHub: validaciones sobre esa imagen
+    ├── gitlab-ci-image.yaml               # GitLab: job que construye la imagen
+    └── gitlab-ci.yaml                     # GitLab: validaciones sobre esa imagen
 ```
 
 ## Cómo usarlo
@@ -45,7 +48,7 @@ kit/
    | Formato | `multinational` (UTC, inglés UK) o `regional` (hora local como cadena POSIX, por ejemplo `CST6`, e idioma de la región) | `CHANGELOG.multinational.md`, `CHANGELOG.regional.md` |
 
 3. Sustituye los valores de ejemplo: `example` y `Example Organisation` en los dos manifiestos, los `<marcadores>` de `AGENTS.md` y `README.md`, y `ENV_PREFIX` en **todas** las copias de `python_check.py`.
-4. Copia el CI de tu forja (`ci/github.yaml` a `.github/workflows/ci.yaml`, o `ci/gitlab-ci.yaml` a `.gitlab-ci.yml`) y el encabezado de `CHANGELOG.md` de tu formato.
+4. Copia el encabezado de `CHANGELOG.md` de tu formato y pon en marcha el CI como indica [CI sin descargas](#ci-sin-descargas).
 5. Valida y prueba:
 
    ```bash
@@ -62,6 +65,30 @@ kit/
 
 6. Sigue `tasks.md` del *change*: el primer *plugin* real es `git`; cuando exista, borra `plugins/example/` y su entrada del catálogo.
 
+## CI sin descargas
+
+Ninguna validación instala ni descarga herramientas al correr: Python, git, Node.js, Claude Code y Gitleaks van en una imagen propia, que las validaciones usan por *digest*. Solo el *job* que la construye sale a internet; si falla, las validaciones siguen con el *digest* que ya tienen.
+
+Como el *digest* no existe hasta la primera construcción, un *marketplace* nuevo arranca en dos cambios:
+
+1. **La imagen.** Copia `ci/image/` a `ci/` y el *job* que la construye; después sustituye sus `<marcadores>`, integra el cambio y espera el *digest* que imprime el *job*.
+   - **GitHub:** `ci/github-image.yaml` a `.github/workflows/ci-image.yaml`.
+   - **GitLab:** `ci/gitlab-ci-image.yaml` a `ci/image.gitlab-ci.yml`, y un `.gitlab-ci.yml` con solo esto:
+
+     ```yaml
+     include:
+       - local: ci/image.gitlab-ci.yml
+     ```
+
+2. **Las validaciones.** Copia `ci/github.yaml` a `.github/workflows/ci.yaml`, o `ci/gitlab-ci.yaml` a `.gitlab-ci.yml`, con el *digest* y tu *runner*.
+
+Mientras tanto, valida a mano como en el paso 5. Ten en cuenta:
+
+- **Nunca construyas la imagen en tu computadora:** solo el *job*, en un *runner* con Docker.
+- **Las sumas del `Containerfile` son para Linux x64.** En otra arquitectura, cámbialas.
+- **Para subir una versión,** cambia primero `ci/` y, cuando salga la imagen, el *digest* de las validaciones.
+- **GitHub y los *forks*:** si la imagen es privada, un *pull request* desde un *fork* puede no tener permiso para leerla.
+
 ## Convenciones que el esqueleto ya aplica
 
 - **El modelo conversa y decide; los *scripts* actúan y validan.** Cada *script* imprime un solo objeto JSON por la salida estándar, los errores por la salida de error como `ERROR [campo] motivo`, y documenta sus códigos de salida en el encabezado.
@@ -72,10 +99,10 @@ kit/
 
 ## Verificación en este repositorio
 
-`scripts/check-marketplace.sh`, que también corre en el CI, valida las *specs*, su sincronía con el *change* y este kit (copias, JSON y pruebas):
+`scripts/check-marketplace.sh`, que también corre en el CI, valida las *specs*, su sincronía con el *change* y este kit (copias, JSON, pruebas y que ninguna validación del CI descargue herramientas):
 
 ```bash
 ~/rules/scripts/check-marketplace.sh
 ```
 
-El CI de ejemplo no se ha ejecutado en un repositorio real: confirma en tu *runner* que `claude plugin validate` corre sin autenticación antes de depender de él.
+Estas plantillas de CI todavía no se han ejecutado en un repositorio real: confirma en tu *runner* que `claude plugin validate` corre sin autenticación antes de depender de él.

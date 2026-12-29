@@ -1,0 +1,38 @@
+# Builds the CI image on GitHub. Copy to .github/workflows/ci-image.yaml.
+#
+# The only job that reaches the Internet for tools. It runs on the default branch, when a
+# file of ci/ changes or when someone starts it by hand, and prints the digest the check
+# jobs use. A failed build shows red here but blocks nothing: they keep the digest they pin.
+# <build-runner>: label of a runner with Docker.
+# <owner>/<repository>: in lower case, as the registry requires. Change IMAGE_REPO, and the
+# login, if your registry is another.
+name: CI image
+
+on:
+  push:
+    branches: [main]
+    paths: ["ci/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency: ci-image
+
+jobs:
+  ci-image:
+    name: Build and push
+    if: github.ref == 'refs/heads/main'
+    runs-on: "<build-runner>"
+    env:
+      IMAGE_REPO: ghcr.io/<owner>/<repository>
+      REVISION: ${{ github.sha }}
+      SOURCE_URL: ${{ github.server_url }}/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Log in to the registry
+        env:
+          TOKEN: ${{ github.token }}
+        run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      - run: sh ci/build.sh

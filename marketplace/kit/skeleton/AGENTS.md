@@ -17,6 +17,8 @@ The `<marketplace>` marketplace of Claude Code plugins for `<organisation>`. Mem
 | Licences | `<SPDX identifiers, default first>` |
 | Config folder | `~/.config/<marketplace>/` |
 | Environment prefix | `<PREFIX_>` |
+| CI runners (checks / image build) | `<check-runner>` / `<build-runner>` |
+| CI image registry | `<registry path>` |
 | Origin | `https://github.com/incognia/rules` at tag `<vX.Y.Z>` |
 
 ## Plugin rules
@@ -45,6 +47,14 @@ claude plugin validate .
 ```bash
 claude plugin validate ./plugins/<plugin>
 ```
+
+## CI
+
+- No check downloads a tool when it runs: they are all in the CI image (`ci/Containerfile`), used by digest.
+- To raise a tool or a base, change its version and checksum in `ci/` and merge; when the build job prints the new digest, raise it in the checks in a second change. If the build fails, the checks keep the digest they have.
+- Raise the Python of `ci/bases.sh` before the minimums of `scripts/python_check.py`, or the checks fail.
+- Never build the image on a personal computer: only the build job does.
+- A check that can block a merge says above it the risk it prevents, what it depends on and what happens when that is down.
 
 ## Git workflow
 

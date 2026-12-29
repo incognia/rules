@@ -1,4 +1,10 @@
-# Example CI for a marketplace hosted on GitHub. Copy to .github/workflows/ci.yaml.
+# Checks of a marketplace hosted on GitHub. Copy to .github/workflows/ci.yaml in the second
+# pull request, when the CI image exists.
+#
+# No check downloads anything: every tool is in the CI image, used by digest. They depend
+# only on GitHub and its registry. If those are down, nothing runs and nothing merges.
+# <check-runner>: label of the runner; <owner>/<repository>: in lower case; <digest>: the one
+# the ci-image workflow printed.
 # Check that `claude plugin validate` runs unauthenticated on your runner before relying on it.
 name: CI
 
@@ -10,32 +16,32 @@ on:
 
 permissions:
   contents: read
+  packages: read
 
 jobs:
+  # Prevents: a manifest that breaks installation for every user.
   validate:
     name: Plugin validation
-    runs-on: ubuntu-latest
+    runs-on: "<check-runner>"
+    container: &ci_image
+      image: ghcr.io/<owner>/<repository>/ci@sha256:<digest>
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-      - run: npm install --global @anthropic-ai/claude-code
       - name: Validate the catalogue and every plugin
         run: |
           claude plugin validate .
           for plugin in plugins/*/; do claude plugin validate "./$plugin"; done
 
+  # Prevents: copies of the Python check that differ, and scripts that do not compile or fail.
   scripts:
     name: Script checks
-    runs-on: ubuntu-latest
+    runs-on: "<check-runner>"
+    container: *ci_image
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.14"
-          # The runner may cache a patch release below the minimum of python_check.py.
-          check-latest: true
       - name: Compare every copy of python_check.py
         run: |
           for copy in plugins/*/scripts/python_check.py; do cmp scripts/python_check.py "$copy"; done
@@ -44,21 +50,13 @@ jobs:
           find . -name '*.py' -print0 | xargs -0 python3 -m py_compile
           python3 -m unittest discover -s tests
 
+  # Prevents: a credential published in the history. Scans all of it, not a shallow clone.
   secrets:
     name: Secret scanning
-    runs-on: ubuntu-latest
+    runs-on: "<check-runner>"
+    container: *ci_image
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      # The official action needs a licence key in organisations; the MIT binary does not.
-      - name: Scan the whole history with Gitleaks
-        env:
-          VERSION: 8.30.1
-          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
-        run: |
-          archive="$RUNNER_TEMP/gitleaks.tar.gz"
-          curl -fsSL -o "$archive" "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz"
-          echo "${SHA256}  ${archive}" | sha256sum --check
-          tar -xzf "$archive" -C "$RUNNER_TEMP" gitleaks
-          "$RUNNER_TEMP/gitleaks" git --redact --no-banner .
+      - run: gitleaks git --redact --no-banner .

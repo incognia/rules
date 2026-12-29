@@ -101,7 +101,7 @@ before committing it. The tasks below name the known cases.
 ## 10. CI and catalogue
 
 - [ ] 10.1 Add a CI job that compares every copy of `python_check.py` with `scripts/python_check.py`
-- [ ] 10.2 Starting from the kit's `ci/gitlab-ci.yaml` or `ci/github.yaml` (by `{GIT_HOST}`), add a CI job that runs `claude plugin validate` on the marketplace and every plugin on each merge or pull request, on a glibc slim image with an explicit version
+- [ ] 10.2 Copy the CI of `{GIT_HOST}` from the kit's `ci/` and fill in its `<placeholders>` with `{CI_RUNNER}`, `{CI_BUILD_RUNNER}` and `{CI_REGISTRY}`, in two merges: the first brings the CI image and the job that builds it (never on a personal computer); the second, the checks on that image, with the digest the build printed. No check downloads a tool, and each one says above it the risk it prevents
 - [ ] 10.3 If `{CATALOGUE}` is enabled, write `scripts/build_catalogue.py` and a job that publishes the page from the default branch on an isolated runner
 - [ ] 10.4 Turn off the forge's shared fallback runners if the instance's policy requires its own, and put tags on every job
 
