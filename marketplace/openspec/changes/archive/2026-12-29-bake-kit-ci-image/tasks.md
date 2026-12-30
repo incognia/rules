@@ -20,5 +20,6 @@
 ## 4. Verification
 
 - [x] 4.1 In `scripts/check-marketplace.sh`, fail when a check job of the kit installs or downloads something or uses an image without a digest; test it with a planted download
-- [ ] 4.2 Run the templates in one disposable repository per forge, on a runner, never on a personal computer: first build, checks, a failed build that blocks nothing, and a documentation-only change
-- [ ] 4.3 Fold the requirements into the bootstrap delta and the main `marketplace-repository` spec, and archive this change in the same commit
+- [x] 4.2 Run the GitHub templates in a disposable repository, on a hosted runner, never on a personal computer: the image build, the checks passing on a good pull request and each check failing on a planted fault
+- [ ] 4.3 Not done, by decision of the repository owner on 29 December 2026: run the GitLab templates in a disposable project. They have never run; neither forge has been tried with a documentation-only change or with a failed rebuild while the checks already pin a digest. The kit's README says that GitLab is untested
+- [x] 4.4 Fold the requirements into the bootstrap delta and the main `marketplace-repository` spec, and archive this change in the same commit
