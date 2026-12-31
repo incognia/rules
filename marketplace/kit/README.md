@@ -1,6 +1,6 @@
 # Kit de arranque del *marketplace*
 
-*Última modificación: 29 de diciembre de 2026, 05:37 (CST)*
+*Última modificación: 31 de diciembre de 2026, 01:56 (CST)*
 
 Esqueleto copiable para levantar un *marketplace* de *plugins* de Claude Code desde cero. Las *specs* de [../openspec/](../openspec/) dicen **qué** debe cumplir el *marketplace*; este kit trae **con qué empezar**: un repositorio mínimo que ya pasa `claude plugin validate`, con un *plugin* de ejemplo, las plantillas y el CI.
 
@@ -39,6 +39,10 @@ kit/
    ```bash
    cp -R ~/rules/marketplace/kit/skeleton/. .
    ```
+
+   Ahí mismo se instalan las *skills* de OpenSpec dentro del repositorio, en `.agents/skills/`, con enlaces en `.claude/skills/`: haz *commit* de las dos carpetas y de `openspec/config.yaml`, que guarda esa elección, para que quien clone el *marketplace* ya las tenga.
+   - En Windows, Git puede dejar esos enlaces como archivos de texto; `openspec update` debería volver a escribirlos, pero no se ha probado en Windows.
+   - Al subir de versión OpenSpec, corre `openspec update` en el mismo cambio.
 
 2. Decide los dos *gates* y copia la plantilla que corresponda como `plugins/git/scripts/instance.json` cuando construyas el *plugin* `git`. Además de los *gates*, la plantilla lleva la forja principal (`forge_host`), los espacios de nombres cuyos repositorios son de la organización (`org_namespaces`) y el idioma del pie de licencia (`licence_footer_language`):
 

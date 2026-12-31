@@ -280,7 +280,7 @@ recommendation.
 | `/git:changelog` | new | UTC dates and international English (UK) for teams across time zones |
 | `/git:changelogger` | `changelogger` (`cot/changelog.md`, `rulesets/COMMITTING.md`) | Same CST flow, generalised to `{LOCAL_TZ}` as a POSIX time-zone string; default in `regional` mode; language rules shipped as a plugin reference |
 | `/git:commit` | `commit` (`cot/committing.md`) | Identity checked against the profile; per-session message file; gate accepts either changelog skill |
-| `/git:mr` | `mr` | GitHub pull requests too; reviewers from arguments, `AGENTS.md` or `CODEOWNERS` instead of a private `.env` |
+| `/git:mr` | `mr` | GitHub pull requests too; reviewers from arguments, `AGENTS.md` or `CODEOWNERS` instead of a private `.env`; five fixed sections in the description (below) |
 | `/git:release` | `release` (`rulesets/RELEASING.md`) | Fork-safe (`--repo` always); notes in the changelog's language |
 | `/git:pr-check` | `pr-check` (`rulesets/PR_CHECK.md`, `cot/pr_check.md`, `scripts/check-pr.sh`) | Shipped inside the plugin so the repository's CI can run it from a pinned marketplace version |
 | `/git:license` | `licensing` (`rulesets/LICENSING.md`, `ATTRIBUTION.md`) | Only licences in `{LICENCES}` (one fixed licence in `corporate`, a choice per repository in `personal`); author from the profile; footer between markers in every README translation |
@@ -293,6 +293,19 @@ recommendation.
 Shared scripts with an origin: `commit_trailer.py` (`scripts/commit_trailer.py`, same
 four agents, also printing the per-session message file), and the language reference of `/git:changelogger` (`rulesets/LINGUISTICS.md`,
 reduced to what a changelog needs).
+
+### Sections of a request description
+
+`/git:mr` writes these five sections, new in this recipe. An instance whose changelog is in
+`{REGION_LANGUAGE}` translates the titles once and keeps them.
+
+| Order | English title | What it carries |
+|-------|---------------|-----------------|
+| 1 | What it does and why | The change in one or two sentences, and its reason |
+| 2 | Changes | Bullets traceable to the changelog or the commits |
+| 3 | On merge | What runs, what is interrupted, what is left pending and what whoever merges has to do |
+| 4 | Validation | Only the checks that ran and, apart, what was not tested |
+| 5 | Risk and how to revert | What can go wrong, and the way back |
 
 ### Skills not carried over
 
@@ -360,7 +373,8 @@ For a new instance:
    repository skeleton, the instance file and changelog header of the chosen modes from
    `marketplace/kit/templates/`, the CI of `{GIT_HOST}` from `marketplace/kit/ci/`, and
    `marketplace/openspec/changes/bootstrap-skill-marketplace/` into the new repository's
-   `openspec/changes/`, with an empty `openspec/specs/`.
+   `openspec/changes/`, with an empty `openspec/specs/`. Set OpenSpec up with its skills
+   inside the repository, the verification one included, as `marketplace/README.md` shows.
 2. Pass both gates: choose `{PROJECT_MODE}` (`corporate` or `personal`) and `{FORMAT_MODE}`
    (and, for `regional`, `{LOCAL_TZ}` and `{REGION_LANGUAGE}`). Then fill the rest of the parameter table in the copy of this
    design and choose `{PLUGINS}`; delete the delta specs of plugins the instance does not

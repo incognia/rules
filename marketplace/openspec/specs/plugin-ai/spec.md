@@ -1,6 +1,7 @@
 # plugin-ai Specification
 
 ## Purpose
+
 Defines the `ai` plugin: `AGENTS.md` as each repository's single, tool-agnostic instructions file, with a plain-text `CLAUDE.md` that imports it so Claude Code loads it on every platform, Windows included.
 
 ## Requirements

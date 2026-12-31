@@ -1,6 +1,7 @@
 # cross-cutting-rules Specification
 
 ## Purpose
+
 Defines the rules every plugin, skill and script of the marketplace follows: a supported Python with current security patches, secrets that never reach the repository, outputs or conversation, the conversation language taken from the user's profile, multilingual documentation with one source of truth, and safe, non-interactive operation.
 
 ## Requirements

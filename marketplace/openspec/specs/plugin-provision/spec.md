@@ -1,6 +1,7 @@
 # plugin-provision Specification
 
 ## Purpose
+
 Defines the `provision` plugin: machines created on `{HYPERVISOR}` hosts through `{CONTROL_PLANE}`, from a form validated against a live capacity scan, with a naming canon, secrets passed only on standard input and nothing created, replaced or destroyed without a confirmed plan.
 
 ## Requirements

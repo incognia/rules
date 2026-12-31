@@ -1,6 +1,7 @@
 # plugin-security Specification
 
 ## Purpose
+
 Defines the `security` plugin: read-only scans of repositories, container images, operating systems and language runtimes against the organisation's security canon, run locally, on a worker over SSH or in CI with one `summary.json` contract, plus CVE impact records and reports drafted for `{SECURITY_CHANNEL}`.
 
 ## Requirements

@@ -1,6 +1,7 @@
 # plugin-llm Specification
 
 ## Purpose
+
 Defines the `llm` plugin: forking coding-agent sessions to another machine over SSH, natively for Claude Code and as a hand-off pack for other agents, with a fresh clone of each repository and the source sessions left untouched.
 
 ## Requirements

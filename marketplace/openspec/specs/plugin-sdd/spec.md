@@ -1,6 +1,7 @@
 # plugin-sdd Specification
 
 ## Purpose
+
 Defines the `sdd` plugin: an evidence-based assessment of whether a specification page in `{WIKI}` is ready to run with OpenSpec, Platform Readiness included, posted on the page as a comment only after the user confirms the draft.
 
 ## Requirements

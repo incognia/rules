@@ -49,5 +49,6 @@ for f in plugins/*/scripts/python_check.py; do cmp scripts/python_check.py "$f";
 ## Review and security
 
 - Every change goes through a reviewed merge or pull request.
+- Changes to plugins, scripts or the CI are worked through OpenSpec: see "Changes (OpenSpec)" in `AGENTS.md`.
 - No tokens, passwords, private keys or large binaries in the repository.
 - Plugins run code on every installer's machine: standard library only, no downloaded binaries.

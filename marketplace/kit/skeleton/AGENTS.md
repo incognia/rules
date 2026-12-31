@@ -38,6 +38,17 @@ The `<marketplace>` marketplace of Claude Code plugins for `<organisation>`. Mem
 - A catalogue entry never carries a `version`.
 - See `RELEASING.md` for the checklist.
 
+## Changes (OpenSpec)
+
+Every change to a plugin, a script or the CI is an OpenSpec change, worked with the skills in `.agents/skills/` (`.claude/skills/` links to them), in this order:
+
+1. `openspec-propose`: proposal, design, specs and tasks. It writes no code.
+2. `openspec-apply-change`: before touching the code, and again when the change is taken up in another session. Reading `tasks.md` does not replace it.
+3. `openspec-verify-change`: compare what was built with the specs. `openspec validate --strict` only checks the format.
+4. `openspec-archive-change`: once the verification leaves nothing to correct, bring the main specs up to date and archive.
+
+To correct a plan already written, use `openspec-update-change`. A change that only touches the README, its translations, `TODO.md` or `CHANGELOG.md` may go without one. When the OpenSpec CLI is raised, run `openspec update` in the same change so the skills match it.
+
 ## Validation (before every commit)
 
 ```bash

@@ -1,6 +1,6 @@
 # *Marketplace* de *plugins* para Claude Code: especificación genérica
 
-*Última modificación: 28 de diciembre de 2026, 23:54 (CST)*
+*Última modificación: 31 de diciembre de 2026, 01:56 (CST)*
 
 Proyecto de OpenSpec que especifica cómo construir **desde cero** un *marketplace* de *plugins* y *skills* de Claude Code para cualquier organización o proyecto. Nace de llevar a *plugins* reutilizables las *skills* personales de este repositorio (`.agents/skills/`, `cot/` y `rulesets/`) y toma como referencia de resultado el *marketplace* `k1`, que es solo un ejemplo de instancia, no un requisito.
 
@@ -122,14 +122,22 @@ flowchart LR
    - de `kit/templates/`, el `instance.*.json` del modo de proyecto (como `scripts/instance.json` del *plugin* `git`) y el `CHANGELOG.*.md` del modo de formato;
    - de `kit/ci/`, la imagen de CI y el CI de tu forja, en dos cambios (sección «CI sin descargas» del README del kit).
 
-   Después inicializa OpenSpec y copia el *change*:
+   Después inicializa OpenSpec (2.4.2 o posterior) con sus *skills* dentro del repositorio y copia el *change*. Los dos `openspec config set` cambian tu configuración personal de OpenSpec en esa máquina, para todos tus proyectos: hacen falta porque la *skill* que verifica un *change* no se instala por omisión. Si ya tienes una lista propia de *workflows*, agrégale `verify` en lugar de sustituirla; `openspec config list` la muestra.
 
    ```bash
    cp -R ../rules-origin/marketplace/kit/skeleton/. .
    ```
 
    ```bash
-   openspec init --tools none .
+   openspec config set profile custom
+   ```
+
+   ```bash
+   openspec config set workflows '["propose","explore","apply","update","sync","archive","verify"]'
+   ```
+
+   ```bash
+   openspec init --tools claude --scope project .
    ```
 
    ```bash
