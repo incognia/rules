@@ -36,7 +36,7 @@ find "$KIT" -name '*.json' -print0 | while IFS= read -r -d '' file; do
     python3 -m json.tool "$file" >/dev/null || { echo "invalid JSON: $file" >&2; exit 1; }
 done
 
-step "Kit: CI checks download nothing"
+step "Kit: CI checks download nothing and actions are pinned"
 bash "$REPO_ROOT/scripts/tests/check-kit-ci.test.sh"
 bash "$REPO_ROOT/scripts/check-kit-ci.sh"
 

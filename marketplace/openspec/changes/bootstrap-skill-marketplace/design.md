@@ -4,7 +4,7 @@
 
 See `proposal.md` for the motivation. Two sources shape the approach:
 
-- **Origin:** the public `rules` repository (<https://github.com/incognia/rules>, GPLv3 except
+- **Origin:** the public `rules` repository (`{ORIGIN_URL}`, GPLv3 except
   its `marketplace/` folder, these specs and the starter kit, which is MIT as its `NOTICE`
   declares, so a corporate instance can copy it) holds personal skills (`.agents/skills/<name>/SKILL.md`)
   that point to chain-of-thought files (`cot/`) and rulesets (`rulesets/COMMITTING.md`,
@@ -84,9 +84,10 @@ Every placeholder in the specs is one of these. An instance records its values i
 | `{CONVERSATION_LANGUAGES}` | Languages the skills talk to users in | `en`, `es` |
 | `{FORMAT_MODE}` | Format gate: `multinational` (UTC dates, changelogs in international English, UK) or `regional` (dates in `{LOCAL_TZ}`, changelogs in `{REGION_LANGUAGE}`) | `multinational` (teams in two countries, one with daylight saving) |
 | `{LOCAL_TZ}` | Time zone of the region as a full POSIX `TZ` string (offset, plus daylight-saving rules where the region has them), never an IANA name | `CST6` (Mexico City, UTC−6, no daylight saving since 2022); D12 shows a region with daylight saving |
-| `{REGION_LANGUAGE}` | Language of changelogs and release notes in `regional` mode | Spanish Mexican (only for repositories kept with `/git:changelogger`) |
+| `{REGION_LANGUAGE}` | In `regional` mode, language of the marketplace's own changelog, and of a repository's changelog and release notes when neither its entries nor its documents show a primary language | Spanish Mexican (only for repositories kept with `/git:changelogger`) |
 | `{LICENCES}` / `{LICENCE_HOLDER}` | Licences allowed for `{ORG}`'s repositories, as SPDX identifiers, the first one the default and the marketplace's own (`corporate`: exactly one; `personal`: one or more, chosen per repository); copyright holder (the company's legal name, or the person) | `MIT` / Example Organisation Ltd; a `personal` instance like the origin: `GPL-3.0-or-later`, `MIT` / the person |
-| `{ORIGIN_REF}` | Tag of the public `rules` repository the instance starts from, recorded in its own copy of this design | a release tag, `vX.Y.Z` |
+| `{ORIGIN_URL}` | HTTPS address of the repository the instance starts from: the public `rules` repository or a fork of it | `https://github.com/incognia/rules` |
+| `{ORIGIN_REF}` | Tag of `{ORIGIN_URL}` the instance starts from, recorded in its own copy of this design | a release tag, `vX.Y.Z` |
 | `{LICENCE_FOOTER_LANGUAGE}` | Default language of the README licence footer | Spanish |
 | `{CONFIG_DIR}` | Per-user configuration folder (profile, credentials) | `~/.config/example/` |
 | `{CACHE_DIR}` | Per-user cache folder prefix | `~/.cache/example-<plugin>` |
@@ -149,7 +150,7 @@ compared in CI. *Alternative:* shell scripts were kept only where they are trivi
 Teams in different time zones (one with daylight saving) need the same calendar day in every
 changelog, so `/git:changelog` writes UTC dates in international English (UK). An organisation that
 works in one region (the origin's convention: Mexico City time, Spanish) uses
-`/git:changelogger`, with dates in `{LOCAL_TZ}` and `{REGION_LANGUAGE}`. The commit gate only
+`/git:changelogger`, with dates in `{LOCAL_TZ}` and the repository's primary language (D12). The commit gate only
 checks that `CHANGELOG.md` changed, so it works with both. *Alternative:* one skill with a
 flag was rejected because the two formats must never mix in one file and a flag is easy to
 forget.
@@ -201,7 +202,7 @@ skills read.
 | | `multinational` (recommended across time zones) | `regional` (one region, e.g. Mexico) |
 |---|---|---|
 | Changelog dates | UTC | `{LOCAL_TZ}` (`CST6` for Mexico) |
-| Changelog and release-notes language | international English (UK) | `{REGION_LANGUAGE}` (Spanish Mexican) |
+| Changelog and release-notes language | international English (UK) | the repository's primary language: that of its existing entries, otherwise the majority one of its README and documents, otherwise `{REGION_LANGUAGE}` (Spanish Mexican) |
 | Default changelog skill | `/git:changelog` | `/git:changelogger` |
 | Marketplace's own `CHANGELOG.md` | UTC, international English (UK) | `{LOCAL_TZ}`, `{REGION_LANGUAGE}` |
 | Commits and request titles | international English (UK) | international English (UK) |
@@ -367,14 +368,16 @@ headers without reading the implementation. An instance verifies them first.
 For a new instance:
 
 1. Create a new, empty repository for the marketplace on `{GIT_HOST}`: every later step runs
-   there, never in the origin. Pick a release tag of <https://github.com/incognia/rules> and
+   there, never in the origin. Pick a release tag of `{ORIGIN_URL}` and
    record it as `{ORIGIN_REF}`.
    From that tag (all of `marketplace/` is MIT), copy `marketplace/kit/skeleton/` as the
    repository skeleton, the instance file and changelog header of the chosen modes from
    `marketplace/kit/templates/`, the CI of `{GIT_HOST}` from `marketplace/kit/ci/`, and
    `marketplace/openspec/changes/bootstrap-skill-marketplace/` into the new repository's
-   `openspec/changes/`, with an empty `openspec/specs/`. Set OpenSpec up with its skills
-   inside the repository, the verification one included, as `marketplace/README.md` shows.
+   `openspec/changes/`, with an empty `openspec/specs/`. Set OpenSpec up as
+   `marketplace/README.md` shows for `{PROJECT_MODE}`: with its skills inside the repository,
+   the verification one included, in `corporate`; without them in a `personal` instance that
+   does not adopt the workflow.
 2. Pass both gates: choose `{PROJECT_MODE}` (`corporate` or `personal`) and `{FORMAT_MODE}`
    (and, for `regional`, `{LOCAL_TZ}` and `{REGION_LANGUAGE}`). Then fill the rest of the parameter table in the copy of this
    design and choose `{PLUGINS}`; delete the delta specs of plugins the instance does not

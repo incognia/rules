@@ -7,7 +7,7 @@ Defines the repository of a Claude Code plugin marketplace for any organisation:
 ## Requirements
 
 ### Requirement: Dedicated marketplace repository
-Each instance SHALL build its marketplace in a new repository of its own on `{GIT_HOST}`. The origin repository at `{ORIGIN_REF}` and the reference instance are references only: their specs, kit, skills and plugins are copied or consulted, and nothing of the instance is built or committed in them.
+Each instance SHALL build its marketplace in a new repository of its own on `{GIT_HOST}`. The origin repository, `{ORIGIN_URL}` at `{ORIGIN_REF}`, and the reference instance are references only: their specs, kit, skills and plugins are copied or consulted, and nothing of the instance is built or committed in them.
 
 #### Scenario: Starting an instance
 - **WHEN** an organisation starts its marketplace from these specs
@@ -16,6 +16,10 @@ Each instance SHALL build its marketplace in a new repository of its own on `{GI
 #### Scenario: Consulting the reference instance
 - **WHEN** a task needs to see how the reference instance solved something
 - **THEN** it reads that repository as an example and writes its own files in the new repository, with no commit or branch in the reference instance
+
+#### Scenario: Starting from a fork of the origin
+- **WHEN** an organisation keeps its own fork of the origin
+- **THEN** it sets `{ORIGIN_URL}` to the fork, and no other part of the recipe has to be edited to start from it
 
 ### Requirement: Marketplace catalogue
 The repository SHALL hold its catalogue at `.claude-plugin/marketplace.json` with `name` set to `{MARKETPLACE}`, a `description` in every `{DESCRIPTION_LANGUAGES}`, an `owner` naming `{ORG}`, and a `plugins` list with one entry per published plugin.
@@ -268,6 +272,17 @@ The repository SHALL define its CI image from bases pinned by digest and tools p
 - **WHEN** a marketplace is started from the kit and its image does not exist yet
 - **THEN** its first change brings the definition and the build job, and the second one brings the checks with the digest that build printed
 
+### Requirement: External CI actions are pinned by commit
+Every external action or shared component a CI job uses SHALL be referenced by its full commit hash, with the version it corresponds to in a comment beside it. A tag or a branch SHALL NOT be used, because its owner can move it to other code.
+
+#### Scenario: Action referenced by tag
+- **WHEN** a workflow of the kit references an action by tag or branch
+- **THEN** the origin's check of the kit fails and names the line
+
+#### Scenario: Action raised to a new version
+- **WHEN** an action is raised to a new version
+- **THEN** the same change replaces the hash and the version in the comment
+
 ### Requirement: Blocking checks are justified in writing
 Every CI check that can block a merge SHALL state, beside its definition, the risk it prevents, the services it depends on and what happens when they are unavailable. A check without that statement SHALL NOT block.
 
@@ -276,7 +291,7 @@ Every CI check that can block a merge SHALL state, beside its definition, the ri
 - **THEN** the same change states its risk, its dependencies and what happens if they fail
 
 ### Requirement: Changes are worked through OpenSpec
-Every change to a plugin, a script or the CI SHALL be an OpenSpec change worked with OpenSpec's own skills, in this order: propose, apply, verify and archive. The repository SHALL carry those skills, the verification one included, and `AGENTS.md` SHALL state the order. A change that only touches the README, its translations, `TODO.md` or `CHANGELOG.md` MAY go without one.
+In `corporate` mode, every change to a plugin, a script or the CI SHALL be an OpenSpec change worked with OpenSpec's own skills, in this order: propose, apply, verify and archive; the repository SHALL carry those skills, the verification one included, and `AGENTS.md` SHALL state the order. A change that only touches the README, its translations, `TODO.md` or `CHANGELOG.md` MAY go without one. In `personal` mode this is optional.
 
 #### Scenario: Change resumed in another session
 - **WHEN** an agent takes up a change that another session started
@@ -293,6 +308,10 @@ Every change to a plugin, a script or the CI SHALL be an OpenSpec change worked 
 #### Scenario: New contributor's machine
 - **WHEN** someone clones the marketplace and opens it with a coding agent the repository supports
 - **THEN** the OpenSpec skills are already in the repository, with nothing to install in their home folder
+
+#### Scenario: Personal marketplace
+- **WHEN** a `personal` instance does not adopt this workflow
+- **THEN** its repository carries no OpenSpec skills, its `AGENTS.md` does not ask for them, and changes made after the bootstrap need no OpenSpec change
 
 ### Requirement: The marketplace follows its own Git workflow
 Changes to the marketplace SHALL be recorded with the changelog skill of its `{FORMAT_MODE}` and committed with `/git:commit`, using the plugin name as the Conventional Commits scope when a change touches one plugin.

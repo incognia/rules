@@ -1,6 +1,6 @@
 # Kit de arranque del *marketplace*
 
-*Última modificación: 31 de diciembre de 2026, 01:56 (CST)*
+*Última modificación: 1 de enero de 2027, 13:51 (CST)*
 
 Esqueleto copiable para levantar un *marketplace* de *plugins* de Claude Code desde cero. Las *specs* de [../openspec/](../openspec/) dicen **qué** debe cumplir el *marketplace*; este kit trae **con qué empezar**: un repositorio mínimo que ya pasa `claude plugin validate`, con un *plugin* de ejemplo, las plantillas y el CI.
 
@@ -40,9 +40,11 @@ kit/
    cp -R ~/rules/marketplace/kit/skeleton/. .
    ```
 
-   Ahí mismo se instalan las *skills* de OpenSpec dentro del repositorio, en `.agents/skills/`, con enlaces en `.claude/skills/`: haz *commit* de las dos carpetas y de `openspec/config.yaml`, que guarda esa elección, para que quien clone el *marketplace* ya las tenga.
+   En modo `corporate`, ahí mismo se instalan las *skills* de OpenSpec dentro del repositorio, en `.agents/skills/`, con enlaces en `.claude/skills/`: haz *commit* de las dos carpetas y de `openspec/config.yaml`, que guarda esa elección, para que quien clone el *marketplace* ya las tenga.
    - En Windows, Git puede dejar esos enlaces como archivos de texto; `openspec update` debería volver a escribirlos, pero no se ha probado en Windows.
    - Al subir de versión OpenSpec, corre `openspec update` en el mismo cambio.
+
+   En modo `personal` no se instalan, salvo que adoptes ese flujo: borra entonces la sección «Changes (OpenSpec)» de `AGENTS.md` y su línea en `CONTRIBUTING.md`.
 
 2. Decide los dos *gates* y copia la plantilla que corresponda como `plugins/git/scripts/instance.json` cuando construyas el *plugin* `git`. Además de los *gates*, la plantilla lleva la forja principal (`forge_host`), los espacios de nombres cuyos repositorios son de la organización (`org_namespaces`) y el idioma del pie de licencia (`licence_footer_language`):
 
@@ -92,6 +94,7 @@ Mientras tanto, valida a mano como en el paso 5. Ten en cuenta:
 - **Las sumas del `Containerfile` son para Linux x64.** En otra arquitectura, cámbialas.
 - **Para subir una versión,** cambia primero `ci/` y, cuando salga la imagen, el *digest* de las validaciones.
 - **Secretos en ramas sin revisar:** la validación `secrets` solo revisa la historia de la rama que se valida, para que una fuga en otra rama no bloquee a las demás. Por eso, nadie detecta un secreto en una rama que nunca abre un *pull request* o *merge request*.
+- **Las *actions* de GitHub van fijadas por *commit*,** con su versión en un comentario: un *tag* puede moverse a otro código. Al subir una, cambia las dos cosas; Dependabot puede proponerlo en tu repositorio.
 - **GitHub y los *forks*:** si la imagen es privada, un *pull request* desde un *fork* puede no tener permiso para leerla.
 
 ## Convenciones que el esqueleto ya aplica
@@ -104,10 +107,10 @@ Mientras tanto, valida a mano como en el paso 5. Ten en cuenta:
 
 ## Verificación en este repositorio
 
-`scripts/check-marketplace.sh`, que también corre en el CI, valida las *specs*, su sincronía con el *change* y este kit (copias, JSON, pruebas y que ninguna validación del CI descargue herramientas):
+`scripts/check-marketplace.sh`, que también corre en el CI, valida las *specs*, su sincronía con el *change* y este kit (copias, JSON, pruebas, que ninguna validación del CI descargue herramientas y que las *actions* vayan por *commit*):
 
 ```bash
 ~/rules/scripts/check-marketplace.sh
 ```
 
-Las plantillas de GitHub se probaron el 29 de diciembre de 2026 en un repositorio real; las de GitLab todavía no: confirma en tu *runner* que `claude plugin validate` corre sin autenticación antes de depender de él.
+Las plantillas de GitHub se probaron el 29 de diciembre de 2026 en un repositorio real, con `actions/checkout@v7`; el *commit* que fijan ahora es el de ese *tag*, pero no se han vuelto a correr; las de GitLab todavía no: confirma en tu *runner* que `claude plugin validate` corre sin autenticación antes de depender de él.

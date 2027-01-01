@@ -19,7 +19,7 @@ The `<marketplace>` marketplace of Claude Code plugins for `<organisation>`. Mem
 | Environment prefix | `<PREFIX_>` |
 | CI runners (checks / image build) | `<check-runner>` / `<build-runner>` |
 | CI image registry | `<registry path>` |
-| Origin | `https://github.com/incognia/rules` at tag `<vX.Y.Z>` |
+| Origin | `<origin-url>` at tag `<vX.Y.Z>` |
 
 ## Plugin rules
 
@@ -39,6 +39,8 @@ The `<marketplace>` marketplace of Claude Code plugins for `<organisation>`. Mem
 - See `RELEASING.md` for the checklist.
 
 ## Changes (OpenSpec)
+
+This section is mandatory in `corporate` mode. A `personal` marketplace whose owner does not adopt the workflow deletes it, along with the line about OpenSpec in `CONTRIBUTING.md`.
 
 Every change to a plugin, a script or the CI is an OpenSpec change, worked with the skills in `.agents/skills/` (`.claude/skills/` links to them), in this order:
 

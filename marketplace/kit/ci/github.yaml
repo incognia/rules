@@ -29,7 +29,7 @@ jobs:
         username: ${{ github.actor }}
         password: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Validate the catalogue and every plugin
         run: |
           claude plugin validate .
@@ -41,7 +41,7 @@ jobs:
     runs-on: "<check-runner>"
     container: *ci_image
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Compare every copy of python_check.py
         run: |
           for copy in plugins/*/scripts/python_check.py; do cmp scripts/python_check.py "$copy"; done
@@ -57,7 +57,7 @@ jobs:
     runs-on: "<check-runner>"
     container: *ci_image
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - run: gitleaks git --log-opts=HEAD --verbose --redact --no-banner .

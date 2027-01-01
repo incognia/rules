@@ -1,10 +1,12 @@
 # *Marketplace* de *plugins* para Claude Code: especificación genérica
 
-*Última modificación: 31 de diciembre de 2026, 01:56 (CST)*
+*Última modificación: 1 de enero de 2027, 13:51 (CST)*
 
 Proyecto de OpenSpec que especifica cómo construir **desde cero** un *marketplace* de *plugins* y *skills* de Claude Code para cualquier organización o proyecto. Nace de llevar a *plugins* reutilizables las *skills* personales de este repositorio (`.agents/skills/`, `cot/` y `rulesets/`) y toma como referencia de resultado el *marketplace* `k1`, que es solo un ejemplo de instancia, no un requisito.
 
 > **Aquí no se construye ningún *marketplace*.** Esta carpeta es la referencia: las *specs*, el *change* y el kit que cada organización copia a un repositorio **nuevo y propio**, donde trabaja las tareas y archiva el *change*. Ningún archivo de una instancia vive en `rules`. Así se hizo `k1`: es un *marketplace* ya armado en su propio repositorio, que sigue creciendo ahí y fue la referencia de estas *specs*; una instancia nueva lo consulta como ejemplo, pero no se arma dentro de él.
+
+**Falta un rediseño.** La receta todavía pide demasiado para un *marketplace* personal y le deja al agente escribir los *plugins*. [APRENDIZAJES.md](APRENDIZAJES.md) explica qué salió mal al usarla y qué debe cambiar: *plugins* terminados en el kit, un *script* que arme el *marketplace* y un modo personal mínimo. De esa lista ya están la imagen de CI propia, las *actions* fijadas por *commit* y OpenSpec opcional en modo personal.
 
 ## Qué contiene
 
@@ -12,6 +14,7 @@ Proyecto de OpenSpec que especifica cómo construir **desde cero** un *marketpla
 marketplace/
 ├── README.md                          # este archivo
 ├── LICENSE                            # MIT: todo marketplace/, specs y kit
+├── APRENDIZAJES.md                    # qué salió mal al usar la receta y qué falta cambiar
 ├── kit/                               # kit de arranque copiable (su README.md explica cómo usarlo)
 │   ├── skeleton/                      # raíz de un marketplace nuevo con un plugin de ejemplo
 │   ├── templates/                     # instance.json y encabezados de CHANGELOG por modo
@@ -85,7 +88,7 @@ El nombre y la razón social de la compañía son parámetros de la instancia: n
 |---|---|---|
 | Cuándo | Equipos en varias zonas horarias (recomendado) | Toda la organización en una región |
 | Fechas del CHANGELOG | UTC | `{LOCAL_TZ}`, p. ej. `CST6` |
-| Idioma del CHANGELOG y de las notas de *release* | inglés UK | `{REGION_LANGUAGE}` (español mexicano) |
+| Idioma del CHANGELOG y de las notas de *release* | inglés UK | el idioma principal del repositorio; si nada lo indica, `{REGION_LANGUAGE}` (español mexicano) |
 | *Skill* predeterminada | `/git:changelog` | `/git:changelogger` |
 | *Commits* y títulos de *merge requests* | inglés UK | inglés UK |
 | Comentarios en la wiki | inglés UK | inglés UK |
@@ -111,7 +114,7 @@ flowchart LR
     D -->|openspec archive| E["specs de la instancia"]
 ```
 
-1. Crea en tu forja el repositorio nuevo del *marketplace* y clónalo: todos los pasos siguientes corren en él, nunca en `rules`. Elige un *tag* del repositorio público <https://github.com/incognia/rules> (será `{ORIGIN_REF}` en tu `design.md`) y clónalo aparte:
+1. Crea en tu forja el repositorio nuevo del *marketplace* y clónalo: todos los pasos siguientes corren en él, nunca en `rules`. Elige un *tag* del repositorio público `rules`, o de tu *fork*, y clónalo aparte; la dirección y el *tag* serán `{ORIGIN_URL}` y `{ORIGIN_REF}` en tu `design.md`:
 
    ```bash
    git clone --depth 1 --branch <tag> https://github.com/incognia/rules.git ../rules-origin
@@ -122,23 +125,33 @@ flowchart LR
    - de `kit/templates/`, el `instance.*.json` del modo de proyecto (como `scripts/instance.json` del *plugin* `git`) y el `CHANGELOG.*.md` del modo de formato;
    - de `kit/ci/`, la imagen de CI y el CI de tu forja, en dos cambios (sección «CI sin descargas» del README del kit).
 
-   Después inicializa OpenSpec (2.4.2 o posterior) con sus *skills* dentro del repositorio y copia el *change*. Los dos `openspec config set` cambian tu configuración personal de OpenSpec en esa máquina, para todos tus proyectos: hacen falta porque la *skill* que verifica un *change* no se instala por omisión. Si ya tienes una lista propia de *workflows*, agrégale `verify` en lugar de sustituirla; `openspec config list` la muestra.
-
    ```bash
    cp -R ../rules-origin/marketplace/kit/skeleton/. .
    ```
 
-   ```bash
-   openspec config set profile custom
-   ```
+   Después inicializa OpenSpec 2.4.2 o posterior, que necesita Node.js 22.20 o posterior, según el tipo de proyecto:
 
-   ```bash
-   openspec config set workflows '["propose","explore","apply","update","sync","archive","verify"]'
-   ```
+   - **`corporate`:** el flujo de OpenSpec es obligatorio y sus *skills* van dentro del repositorio. Los dos `openspec config set` cambian tu configuración personal de OpenSpec en esa máquina, para todos tus proyectos: hacen falta porque la *skill* que verifica un *change* no se instala por omisión. Si ya tienes una lista propia de *workflows*, agrégale `verify` en lugar de sustituirla; `openspec config list` la muestra.
 
-   ```bash
-   openspec init --tools claude --scope project .
-   ```
+     ```bash
+     openspec config set profile custom
+     ```
+
+     ```bash
+     openspec config set workflows '["propose","explore","apply","update","sync","archive","verify"]'
+     ```
+
+     ```bash
+     openspec init --tools claude --scope project .
+     ```
+
+   - **`personal`:** OpenSpec solo hace falta para trabajar este *change*. Este comando no instala *skills* ni cambia tu configuración; borra también la sección «Changes (OpenSpec)» de `AGENTS.md` y su línea en `CONTRIBUTING.md`. Si prefieres adoptar el flujo, usa los comandos de `corporate`.
+
+     ```bash
+     openspec init --tools none .
+     ```
+
+   Por último, copia el *change*:
 
    ```bash
    cp -R ../rules-origin/marketplace/openspec/changes/bootstrap-skill-marketplace openspec/changes/
